@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a0912">
+<meta name="description" content="Divanul manelelor: certurile din vara lui 2024 dintre Florin Salam, Bogdan de la Ploiești, Leo de la Kuweit și Nicoiu Ginel, citite prin Freud, Lacan și marii filozofi, cu transcrieri și narator.">
+<title>Divanul manelelor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+/* VOICE serial documentar: dramatic în trailer, calm și atent la fapte în analiză
+   IDEA un serial de televiziune pe divanul analistului: episoade, trailer, narator, apoi seminarul
+   PICTURE trailerul pe negru (cortină grena) și, în episod, clipul cu naratorul care comentează fiecare scenă
+   COLOUR noapte grena-neagră pentru serial; alb pentru analiză; verde Freud, auriu Lacan, albastru filozofi
+   TYPE Fraunces (titluri, narator în italic) + Source Sans 3 (text)
+   LAYOUT bară cu taburi (episoade + context + analiză + referințe); episod: video | narator + scene; telefon: stivă */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120b0d);--ink:light-dark(#17100f,#f1e9e6);--mut:light-dark(#5d5250,#b5a8a4);--line:light-dark(#e6dcda,#33252a);--panel:light-dark(#faf5f4,#1b1114);--ox:#6b1322;--oxd:#3a0912;--oxt:light-dark(#6b1322,#ff9fb0);--gr:light-dark(#1f5a47,#6fbf9c);--au:light-dark(#8a5e0c,#e6b75c);--bl:light-dark(#23408f,#8fa8f0);--hl:light-dark(#fdf0cf,#3a2a12);--now:light-dark(#f7dfe3,#3d1820);--gold:#ffd78a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:600}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+button,.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--oxt)}
+:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+/* bara serialului */
+.top{position:sticky;top:0;z-index:20;background:var(--oxd);color:#f8eeea;border-bottom:1px solid #000}
+.top .in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:18px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:20px;white-space:nowrap;color:var(--gold);padding:12px 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+.tabs a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;color:#f0d9d3;white-space:nowrap}
+.tabs a small{display:block;font-size:12px;font-weight:400;color:#d6b1a9;line-height:1.1}
+.tabs a[aria-current=page]{background:#f8eeea;color:var(--oxd)}
+.tabs a[aria-current=page] small{color:#6b4a45}
+.view{display:none}
+.view.on{display:block}
+/* trailer */
+.trailer{position:fixed;inset:0;z-index:50;background:#070304;color:#f8eeea;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.trailer.on{display:flex}
+.trailer::before,.trailer::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000}
+.trailer::before{top:0}
+.trailer::after{bottom:0}
+.trailer .kick{font-size:14px;color:#d6b1a9;margin-bottom:16px;letter-spacing:.02em}
+.tline{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.6vw,40px);line-height:1.25;max-width:24ch;min-height:4.2em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.tline span{animation:rise .9s ease both}
+.tline em{color:var(--gold);font-style:normal}
+.ttitle{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,6vw,72px);font-weight:700;color:var(--gold);line-height:1}
+.tctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;position:relative;z-index:2}
+.tctl button{background:transparent;color:#f8eeea;border-color:#6b4a45}
+.tctl button.main{background:var(--gold);color:#2a0710;border-color:var(--gold)}
+.dots{display:flex;gap:6px;margin-top:18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#4a2a2f}
+.dots i.on{background:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* episod */
+.ephead{background:radial-gradient(120% 90% at 85% 0%,#8a1d30 0%,var(--ox) 45%,var(--oxd) 100%);color:#f8eeea}
+.ephead .meta{font-size:14px;color:#e2bfb7;margin:8px 0 0}
+.ephead .meta a{color:var(--gold)}
+.ephead .syn{max-width:72ch;color:#f0d9d3;margin-top:12px;font-size:18px}
+.ephead .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ephead .acts button,.ephead .acts .btn{background:transparent;color:#f8eeea;border-color:#a0646e}
+.stage{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.left{position:sticky;top:76px;display:grid;gap:12px}
+.vid{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);aspect-ratio:9/16;width:100%;max-height:72svh}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.poster{border-radius:14px;padding:22px;background:#140508;color:#f8eeea;box-shadow:0 18px 40px rgba(0,0,0,.35);display:grid;gap:12px}
+.poster .big{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;color:var(--gold)}
+.poster p{color:#e8cfc9;font-size:15px;margin:0}
+.poster .btn{background:var(--gold);color:#2a0710;border-color:var(--gold);justify-content:center}
+.narr{border-radius:14px;padding:16px 18px;background:#140508;color:#f8eeea;border:1px solid #4a1b24}
+.narr .lbl{font-size:13px;color:#d6b1a9;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.narr .txt{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;line-height:1.45;margin:8px 0 10px;color:#fbeee9}
+.narr .row{display:flex;flex-wrap:wrap;gap:8px}
+.narr button{background:transparent;color:#f8eeea;border-color:#6b4a45}
+.narr button.main{background:var(--gold);color:#2a0710;border-color:var(--gold)}
+.narr.speaking{box-shadow:0 0 0 2px var(--gold)}
+.vnote{font-size:13px;color:#d6b1a9;margin:6px 0 0}
+.panel{background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line);background:var(--panel)}
+input[type=search]{font:16px "Source Sans 3",sans-serif;padding:8px 12px;border:1px solid var(--mut);border-radius:10px;background:var(--bg);color:var(--ink);width:min(220px,100%);min-height:44px}
+.tg{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;min-height:44px;padding:0 6px;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--ox)}
+.count{font-size:14px;color:var(--mut)}
+.scene{border-bottom:2px solid var(--line);scroll-margin-top:90px}
+.scene.cur>.sh{background:var(--now)}
+.sh{padding:14px 14px 12px;display:grid;gap:6px;background:var(--panel)}
+.sh .st{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sh .st b{font-family:Fraunces,Georgia,serif;font-size:19px}
+.sh .st span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh .nt{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:16px;line-height:1.5;color:var(--ink);border-left:3px solid var(--oxt);padding-left:12px;margin:0}
+.sh .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sh .row button,.sh .row .btn{min-height:36px;font-size:14px;padding:2px 10px}
+.chip{font-size:13px;font-weight:600;text-decoration:none;padding:1px 9px;border-radius:999px;border:1px solid currentColor}
+.chip.f{color:var(--gr)}
+.chip.l{color:var(--au)}
+.chip.p{color:var(--bl)}
+.cues{list-style:none;margin:0;padding:0}
+.cues li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:6px 14px;border-top:1px solid var(--line)}
+.cues li.now{background:var(--now);box-shadow:inset 4px 0 0 var(--oxt)}
+.cues time{font-variant-numeric:tabular-nums;color:var(--oxt);font-weight:700;white-space:nowrap;font-size:15px;cursor:pointer;text-decoration:underline dotted}
+mark{background:var(--au);color:var(--bg);border-radius:3px;padding:0 2px}
+.warn{font-size:14px;color:#f0d9d3;margin-top:14px;max-width:90ch}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:8px}
+.next a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.next a b{font-family:Fraunces,Georgia,serif;font-size:19px;display:block}
+.next a span{color:var(--mut);font-size:15px}
+.next .soon{border-style:dashed;color:var(--mut)}
+/* context */
+.tl{list-style:none;margin:18px 0 0;padding:0;border-left:3px solid var(--oxt)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--oxt)}
+.tl time{font-weight:700;color:var(--oxt);font-size:15px;white-space:nowrap}
+.tl h3{margin:2px 0 4px}
+.tl p{margin:0 0 4px;max-width:75ch}
+.tl .src{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--hl);color:var(--au);margin-left:6px;vertical-align:middle}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.who article{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+.who q{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--oxt);margin:6px 0 8px;quotes:"„" "”"}
+.who .src{font-size:14px;color:var(--mut)}
+.note{background:var(--panel);border-left:4px solid var(--au);padding:12px 16px;border-radius:6px;font-size:15px;color:var(--mut);max-width:85ch}
+/* analiză */
+.sec-f{background:linear-gradient(var(--panel),var(--bg))}
+.intro{max-width:74ch;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.con{border:1px solid var(--line);border-top:5px solid var(--gr);border-radius:12px;padding:20px;background:var(--bg);scroll-margin-top:90px;display:flex;flex-direction:column}
+.sec-l .con{border-top-color:var(--au)}
+.sec-p .con{border-top-color:var(--bl)}
+.con.hit{box-shadow:0 0 0 3px var(--au)}
+.con .w{font-size:14px;color:var(--mut);margin:-2px 0 8px}
+.con .s{font-weight:600;font-size:17px;margin-bottom:10px}
+.con q{display:block;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:17px;color:var(--oxt);margin:0 0 10px;quotes:"„" "”"}
+.con .z{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}
+.con .z b{color:var(--bl)}
+.con .t{font-size:14px;color:var(--mut);margin-top:auto;padding-top:6px}
+.con .t button{min-height:32px;font-size:14px;padding:2px 10px;margin-left:4px}
+.fig{position:relative;min-height:460px;margin:22px 0 10px;border-radius:14px;background:radial-gradient(120% 90% at 85% 0%,#8a1d30 0%,var(--ox) 50%,var(--oxd) 100%)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"Source Sans 3",sans-serif}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;font-size:15px;color:var(--mut)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 32px;margin-top:16px}
+.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:700}
+.gl dd{margin:0;color:var(--mut);font-size:16px}
+.refs{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+.refs th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.refs td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.refs td:first-child{font-weight:600}
+.lv{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.lv.u{background:color-mix(in srgb,var(--gr) 18%,transparent);color:var(--gr)}
+.lv.m{background:color-mix(in srgb,var(--au) 20%,transparent);color:var(--au)}
+.lv.g{background:color-mix(in srgb,var(--oxt) 16%,transparent);color:var(--oxt)}
+.srcs{columns:2 340px;column-gap:32px;padding-left:20px;font-size:15px}
+.srcs li{margin-bottom:8px;break-inside:avoid}
+.end{background:var(--oxd);color:#f8eeea}
+.end .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:16px}
+.end p{color:#f0d9d3}
+.end h3{color:var(--gold)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.left{position:static}.vid{max-width:360px;margin:0 auto}.brand{display:none}
+.left.video{position:sticky;top:var(--topH,56px);z-index:6;grid-template-columns:34vw minmax(0,1fr);gap:10px;align-items:start;background:var(--oxd);margin:0 calc(-1*max(5vw,16px));padding:8px max(5vw,16px);box-shadow:0 10px 18px rgba(0,0,0,.35)}
+.left.video .vid{width:34vw;height:calc(34vw*16/9);max-width:none;max-height:none;margin:0;border-radius:10px}
+.left.video .narr{height:calc(34vw*16/9);padding:10px;display:flex;flex-direction:column;overflow:hidden}
+.left.video .narr .txt{flex:1;overflow-y:auto;font-size:14px;margin:6px 0}
+.left.video .narr .row button{min-height:36px;padding:2px 8px;font-size:13px}
+.left.video .vnote,.left.video .narr .lbl span:last-child{display:none}
+.tools input[type=search]{width:100%}
+.tools{gap:2px 12px}
+.ephead .syn{font-size:16px}
+html:has(#v-ep.on .left.video){scroll-padding-top:calc(var(--topH,56px) + 34vw*16/9 + 30px)}}
+@media(max-width:600px){.fig{min-height:520px}body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-weight:600;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}.tline span{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <div class="brand">Divanul manelelor</div>
+  <nav class="tabs" id="tabs" aria-label="Episoade și secțiuni"></nav>
+</div></div>
+
+<div class="trailer" id="trailer" role="dialog" aria-modal="true" aria-label="Introducerea episodului">
+  <div class="kick" id="tkick"></div>
+  <div class="tline" id="tline" aria-live="polite"></div>
+  <div class="dots" id="tdots"></div>
+  <div class="tctl">
+    <button type="button" id="tskip">Sari peste</button>
+    <button type="button" id="tmute">Fără voce</button>
+    <button type="button" class="main" id="tgo">▶ Începe episodul</button>
+  </div>
+</div>
+
+<main>
+<section class="view" id="v-ep"></section>
+
+<section class="view" id="v-context">
+  <div class="band ephead"><div class="wrap">
+    <h1>Contextul: cum s-a ajuns aici</h1>
+    <p class="syn">Ce s-a întâmplat înainte și după cele două live-uri, după presa românească și clipurile de pe TikTok și YouTube. Unde o informație vine dintr-o singură sursă sau doar din titlul unui clip, o marcăm.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Cronologia verii 2024</h2>
+    <ol class="tl" id="tl"></ol>
+    <h2 style="margin-top:28px">Ce au spus alții</h2>
+    <p class="intro">Presa mare a scris mai ales despre episodul cu Bogdan de la Ploiești. Conflictul cu Leo de la Kuweit și Nicoiu Ginel a trăit mai ales pe TikTok și pe canale de YouTube care repostează live-uri, cu titluri senzaționale.</p>
+    <div class="who" id="who"></div>
+    <p class="note" style="margin-top:20px">Toate acuzațiile din aceste certuri (droguri, proxenetism, infidelitate, paternitate) sunt afirmații făcute la nervi, în live-uri, de oameni aflați în conflict. Nu sunt confirmate de vreo instanță sau anchetă și nu le prezentăm ca fapte.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-analiza">
+  <div class="band ephead"><div class="wrap">
+    <h1>Analiza: Freud, Lacan și marii filozofi</h1>
+    <p class="syn">Nu e despre bani sau „marketing”. E despre <b>cine e recunoscut ca „șeful”</b>. Când argumentele se termină, atacul coboară spre ce doare cel mai tare: <b>soția, copiii, corpul, vocea</b>. Și nicio ceartă de felul ăsta nu o oprește un câștigător, ci <b>un al treilea</b> care amintește o regulă.</p>
+  </div></div>
+  <section class="band sec-f" id="freud"><div class="wrap">
+    <h2>Freud: ce se ascunde sub insultă</h2>
+    <p class="intro">Freud credea că în fiecare om există forțe pe care nu le controlăm complet: dorințe, frici, agresivitate. În ceartă ies la suprafață, și insultele cad mereu în aceleași locuri: sexul, familia, copiii.</p>
+    <div class="grid" id="fg"></div>
+  </div></section>
+  <section class="band sec-l" id="lacan"><div class="wrap">
+    <h2>Lacan: cuvintele și privirea celorlalți</h2>
+    <p class="intro">Lacan spunea că suntem făcuți din cuvinte: suntem ce ne numesc ceilalți. De aceea un titlu („șeful”), o dedicație sau o vorbă despre copil pot porni un război. Schema de mai jos (Schema L) arată cine vorbește cu cine.</p>
+    <div class="fig" role="img" aria-label="Schema L a lui Lacan aplicată conflictului"><svg id="sv"></svg></div>
+    <div class="legend">
+      <div><b style="color:var(--oxt)">Linia roz (axa imaginară)</b>: eu contra celălalt, ca în oglindă. Aici se nasc „șeful”, „valoarea”, insulta.</div>
+      <div><b style="color:var(--au)">Linia aurie (axa simbolică)</b>: mesajul Legii, al publicului, al „Regelui”. Rivalitatea o blochează la mijloc.</div>
+    </div>
+    <div class="grid" id="lg"></div>
+  </div></section>
+  <section class="band sec-p" id="filozofi"><div class="wrap">
+    <h2>Marii filozofi despre aceeași ceartă</h2>
+    <p class="intro">Fiecare card are ideea pe scurt, momentul din clip și un exemplu din viața de zi cu zi.</p>
+    <div class="grid" id="pg"></div>
+  </div></section>
+  <section class="band" id="dictionar"><div class="wrap">
+    <h2>Dicționar rapid</h2>
+    <dl class="gl" id="gl"></dl>
+  </div></section>
+  <section class="band end"><div class="wrap">
+    <h2>Concluzie: o luptă în oglindă, oprită de un al treilea</h2>
+    <div class="cols">
+      <div><h3>Ce se repetă</h3><p>În ambele episoade, fiecare replică încearcă să stabilească cine e „șeful” și cine e „rabla”, „fraierul”, „iPhone-ul vechi”. Hegel ar spune că e lupta pentru recunoaștere, Lacan că e oglinda. Fiecare insultă cere alta, pentru că niciuna nu garantează valoarea celui care o spune.</p></div>
+      <div><h3>Ce iese la suprafață</h3><p>Sub bravadă apar fragilitatea (boala, vocea, vârsta), vinovăția („să mă ierte fetele alea”) și iubirea rănită („te-am iubit, te-am divinizat”). Freud ar vedea ambivalența; Dostoievski, orgoliul rănit.</p></div>
+      <div><h3>Ce oprește cearta</h3><p>Nu victoria cuiva, ci un al treilea: un telefon despre o nuntă, un mediator care invocă copiii, publicul. Kant ar spune că s-a amintit regula: oamenii, mai ales copiii, nu sunt arme.</p></div>
+    </div>
+  </div></section>
+</section>
+
+<section class="view" id="v-referinte">
+  <div class="band ephead"><div class="wrap">
+    <h1>Referințe ușoare și surse</h1>
+    <p class="syn">Cărți ordonate de la ușor la greu, apoi sursele de presă și clipurile folosite pentru context.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>De unde să începi să citești</h2>
+    <p class="intro">Pentru autorii grei (Lacan, Hegel) începe cu o introducere scurtă. Colecția „Very Short Introductions” (Oxford) are câte un volum de aproximativ 150 de pagini pentru aproape fiecare autor de aici.</p>
+    <div class="scroll"><table class="refs stack">
+      <thead><tr><th>Carte</th><th>Autor</th><th>Nivel</th><th>De ce, pentru aceste clipuri</th></tr></thead>
+      <tbody id="rf"></tbody>
+    </table></div>
+    <h2 style="margin-top:32px">Surse pentru context</h2>
+    <ol class="srcs" id="srcs"></ol>
+  </div></div>
+</section>
+</main>
+
+<footer>Analiză interpretativă, cu scop educativ: citește discursul din clipuri prin concepte psihanalitice și filozofice și nu pune diagnostice persoanelor reale. Acuzațiile citate aparțin celor care le-au rostit. Clipuri: YouTube „Silidor Salam”, TikTok @viralvibeszone21 și YouTube „Clipul Zilei”. Vocea naratorului: Microsoft Edge TTS (Emil, română). Transcrieri: subtitrări automate, revizuite ușor la episodul 1.</footer>
+
+<script type="text/plain" id="vtt">
+00:00:00.560|resemnează-te
+00:00:04.080|Florine, gagiu' ăsta…
+00:00:06.281|de câte ori am vrut să fac câte o melodie de asta
+00:00:08.122|eu am observat
+00:00:08.960|el și-a făcut marketing
+00:00:10.200|ăsta-i marketingul lui
+00:00:11.480|el face câte o ceartă de asta, mă
+00:00:13.360|să ia de câte unu'
+00:00:14.200|bă Florine, bă
+00:00:14.921|fraier cu marketingul lui
+00:00:16.360|că ăsta e român d-ăla prost
+00:00:17.960|cu cine faci marketing, și familia lui
+00:00:20.240|dar el a plecat, el a plecat
+00:00:24.720|ai înțeles că nu i-am greșit, lumea
+00:00:27.080|lumea degeaba zice că am zis eu „șefu' României”
+00:00:29.241|n-am zis eu, băi oamenii
+00:00:31.280|a dat dedicație Regele
+00:00:32.361|după aceea când am
+00:00:33.440|am văzut că n-a zis
+00:00:34.320|atunci am spus, mă, „pentru șefu'”
+00:00:35.960|că vream să-i trag și una
+00:00:37.760|pentru că nu-mi plăcea tupeul lui
+00:00:41.440|el a dat drumu', bulangiu' ăsta care
+00:00:44.200|făcea pantofii și peștele
+00:00:46.041|ăsta care îmi aducea pe MC
+00:00:47.122|și le dădeam câte 30.000 la alea și le lua
+00:00:49.400|și pește, ești nebun la cap, spui
+00:00:51.241|și-a respectat comanda
+00:00:54.520|pește, eu așa l-am cunoscut pe ăsta și acuma e tot pește
+00:00:57.121|ești nebun la cap
+00:00:58.720|eu de aia l-am băgat în seamă pe ăsta
+00:01:00.121|să moară familia mea
+00:01:01.120|că era pește, îmi aducea toate alea
+00:01:03.080|așa e, sunt martor; de ce minți, băi?
+00:01:04.761|eu nu mint, băi finule
+00:01:05.880|n-am cum să mint
+00:01:06.840|păi tu-mi zici mie
+00:01:09.160|dar uite că s-a văzut
+00:01:10.640|s-a băgat Ginel ăsta, domne
+00:01:11.881|că l-a ajutat pe ăla
+00:01:12.840|bine i-a făcut
+00:01:14.160|ca să-mi dea mie foc
+00:01:16.080|îți dă foc, și de acuma vorbește de nevasta mea
+00:01:20.440|să vorbească ăsta
+00:01:21.600|cum vorbești, mă
+00:01:22.361|tu de nevasta mea, bă bulangiule
+00:01:24.562|că dacă tu vorbești
+00:01:26.240|de nevastă, eu dacă te fac bulangiu pe tine, nu te fac
+00:01:28.840|că te-ai futut în cur
+00:01:29.880|bă fraiere, așa ai tu
+00:01:33.040|meriți să-ți spun bulangiu
+00:01:34.720|că tu mă faci pe mine bulangiu; mă, înjură-te tu, băi
+00:01:37.561|ia înjură-te tu
+00:01:38.362|acuma intră aicea și înjură-te tu, cu bani în gură
+00:01:41.800|înjură-te tu, băi, ăsta fără soartă
+00:01:44.800|păi și dacă faci milioane de dolari
+00:01:46.361|să moară familia mea și mama mea să moară
+00:01:48.442|dacă ai vreun talent
+00:01:49.840|și ai să mori fără copii
+00:01:51.920|noroc că are și … copiii ăia
+00:01:53.400|să mă ierte, le pun mâinile la fetele alea
+00:01:55.680|să mă ierte, să mă ierte
+00:01:57.120|să mă ierte
+00:01:57.721|să mă ierte fetele alea că le-am înjurat din casă
+00:01:59.760|ca să te oftic pe tine
+00:02:01.200|tu la 60 de ani n-o să ai nici copii, bă
+00:02:02.921|că nu te lasă Dumnezeu, că ai suflet rău
+00:02:06.600|cere-ți, bă, scuze
+00:02:07.760|sau dacă știi ceva, dovedește
+00:02:13.160|așa e normal când vorbești de o situație d-asta
+00:02:15.920|n-ai cum să arunci tu că a fost femeia cu cineva
+00:02:18.640|dovedește, mă, să moară familia mea
+00:02:20.081|dacă dovedești, nu-ți dau și bani?
+00:02:21.720|da' dacă nu dovedești
+00:02:22.880|nu-ți bag pula în gură, băi Ginele?
+00:02:25.200|nu-ți bag pula în gură, mă
+00:02:26.281|băga-mi-aș pula în tine de știp
+00:02:29.040|de nu te bat, băga-mi-aș pula în tine de știp
+00:02:32.000|da
+00:02:33.520|tu spui de mine, bă
+00:02:34.361|și eu dacă nu mai cânt, tot șefu' tău sunt, băi bulangiule
+00:02:37.480|că nu mai pot să cânt, mai puțin
+00:02:39.001|dacă mă doare în pulă pe mine
+00:02:41.360|pot, nu pot
+00:02:42.001|eu sunt valoare
+00:02:43.080|tu cine sloboz ești
+00:02:44.320|care le dai droguri ca să le iei 305 sute
+00:02:47.560|gata, bă, nu mai ne drogăm niciunul
+00:02:49.041|nu să mai faci niciun ban
+00:02:50.880|drogheează-te tu cu ce ai tu
+00:02:52.320|dă-te-n pula mea
+00:02:53.121|bagă-le pe toate în tine
+00:02:57.360|ai făcut destule, Florin
+00:02:58.641|să mai facă și alții
+00:02:59.800|da, mă, da
+00:03:00.321|da, voi să mă iertați
+00:03:01.482|da' eu n-am cum să am…
+00:03:02.600|mi-a făcut discuții în casă aicea
+00:03:05.520|să vină să spună dacă e adevărat ce
+00:03:07.760|ce vorbește el
+00:03:09.360|bă, dacă e adevărat, eu îi dau bani
+00:03:11.320|da' dacă nu e adevărat
+00:03:12.760|când vorbește el…
+00:03:13.720|eu vorbesc de viața lu' nevastă-mea de când e cu mine
+00:03:15.921|băi
+00:03:19.840|nu mă interesează pe mine altceva
+00:03:21.161|eu iubesc pe fata asta
+00:03:22.442|din prima secundă de când am văzut-o
+00:03:23.922|e viața mea
+00:03:28.120|Florine…
+00:03:29.560|la ora 2 se îmbracă fata, mergi?
+00:03:34.360|Turcule, eu abia ce am venit
+00:03:35.880|acuma trebe să mă odihnesc, că trebe să…
+00:03:37.240|nu știu, nu știu ce faci tu
+00:03:38.401|de aia te-am întrebat
+00:03:39.440|la ora doișpe am înțeles că trebe să cânt eu
+00:03:41.440|de aia te-am întrebat
+00:03:42.280|iartă-mă, mânca-ți-aș coaiele
+00:03:43.281|vreau să îmbrac fata
+00:03:44.120|știi ce zic, zic eu
+00:03:45.081|într-o oră am și tratamentul de făcut
+00:03:47.480|nu, mă, n-am știut
+00:03:48.241|nu știu ce ai vorbit cu nașii
+00:03:49.400|ți-am zis că eu m-am dus să îmbrac fata
+00:03:50.841|la Ștefănești
+00:03:51.642|du-te, și da, eu vin acolo seara, ca
+00:03:54.002|să fiu și eu bine
+00:03:54.762|stau și eu… te iubesc, bă
+00:03:55.762|să-ți dea Dumnezeu sănătate
+00:03:56.762|să-ți trăiască copilașii tăi
+00:03:58.880|cer scuze, Turcule
+00:03:59.841|da' eu am dreptate
+00:04:00.642|la mine e o situație de asta mai așa
+00:04:02.122|care n-am vrut să vorbesc urât
+00:04:04.240|da' dacă vorbește de…
+00:04:05.960|chiar dacă i-am înjurat eu
+00:04:07.320|putea s-o lase așa
+00:04:09.800|Florine, când vreau să te înjur
+00:04:11.240|nu te înjur de fusta mă-tii sau nu știu eu
+00:04:13.600|când te înjur
+00:04:14.201|te înjur, am înțeles
+00:04:15.480|l-a făcut pe Ginel ăsta bulangiu, atâta
+00:04:17.760|după aceea el, ți-ai cerut scuze în fața lu'
+00:04:20.400|lu' Șorici; într-adevăr, Șorici nu are vină
+00:04:22.840|copiii n-au nicio vină
+00:04:24.480|ai făcut pasu' înapoi
+00:04:26.120|trebuia de acolo să se oprească
+00:04:27.400|a intrat și Ginel
+00:04:28.201|te-a înjurat și el
+00:04:28.962|n-are nimica, sunteți prieteni
+00:04:30.640|să se oprească acolo
+00:04:32.120|da' nu mai departe
+00:04:32.961|că jigniți copiii
+00:04:33.802|jigniți familiile și nu e bine
+00:04:35.480|părerea mea, Florin, atât am zis
+00:04:40.080|atât am zis
+00:04:43.320|bă, de copii aici, până la urmă se supără copiii voștri
+00:04:45.600|Florine, Leo, da
+00:04:49.440|dacă îmi permiteți
+00:04:50.401|cu permisiunea voastră
+00:04:51.480|e Flavius din America, nașule
+00:04:52.881|doar că eu mă retrag
+00:04:53.682|să vă trăiască copilașii voștri
+00:04:57.960|doar cu permisiunea voastră
+00:04:59.401|spun și eu ce…
+00:05:00.320|din margine, pentru că asistăm la discuția asta de
+00:05:04.160|vreo 7-8 zile
+00:05:06.200|10 zile de căldură
+00:05:07.561|da, nu, nu stricăm noi, fratele meu
+00:05:09.442|nu stric eu, eu n-aș vrea să se audă nimica
+00:05:12.840|de la Bogdan de acolo a plecat și s-a dus prea departe
+00:05:16.520|nu, da, spune
+00:05:17.560|spune, Flavius, spune
+00:05:18.680|nu sunt de partea nimănui
+00:05:21.480|doar gândesc de partea…
+00:05:22.201|spune-mi, te rog frumos, să spui
+00:05:23.800|noi ce gândim și ce vedem
+</script>
+<script>
+{
+const F=[
+ {id:'f-narc',n:'Narcisismul diferențelor mici',s:'Ne certăm cel mai tare cu cei care ne seamănă cel mai mult.',q:'ăsta e român d-ăla prost',at:'0:16',p:'Freud a observat că cele mai aprige dușmănii apar între cei asemănători: vecini, frați, colegi de breaslă. Doi cântăreți din aceeași lume, cu același public, au nevoie să-și exagereze diferența ca să-și păstreze identitatea. Acuzația de „marketing” înseamnă de fapt: face ce fac și eu, dar e o copie ieftină.'},
+ {id:'f-amb',n:'Ambivalența',s:'Poți iubi și urî în același timp, uneori chiar aceeași persoană.',q:'stau și eu… te iubesc, bă',at:'3:54',p:'În același live trecem de la cele mai grele înjurături la „te iubesc, bă, să-ți trăiască copilașii”. Pentru Freud nu e o contradicție, ci felul normal în care funcționează legăturile puternice: aceeași energie se descarcă o dată ca ură (pe rival), o dată ca tandrețe (pe prieten).'},
+ {id:'f-cast',n:'Frica de castrare',s:'Sub bravadă stă frica de a părea slab, „fără bărbăție” sau fără urmași.',q:'ai să mori fără copii',at:'1:49',p:'Insultele sexuale și blestemul „să mori fără copii” lovesc exact unde Freud plasează frica masculină de bază: pierderea puterii și a descendenței. A-i spune rivalului că va muri fără copii înseamnă a-l „tăia” simbolic. Faptul că rivalul are copii, observat imediat, arată că blestemul vorbește mai mult despre frica celui care îl rostește.'},
+ {id:'f-supra',n:'Supraeul și jurământul',s:'Jurăm pe ce avem mai scump când ne temem că nu vom fi crezuți.',q:'să moară familia mea și mama mea să moară',at:'1:46',p:'Supraeul e „judecătorul interior”, adesea foarte sever. Jurământul pe viața familiei pune ce iubești mai mult drept garanție: „dacă mint, să fiu pedepsit în ce am mai scump”. Paradoxul: cu cât jurământul e mai dramatic, cu atât arată mai multă teamă că vorba simplă nu ar ajunge.'},
+ {id:'f-vina',n:'Vinovăția și reparația',s:'După ce lovești pe cine nu trebuia, vine vinovăția și nevoia de iertare.',q:'să mă ierte fetele alea că le-am înjurat',at:'1:57',p:'În plin atac apare scuza către fiicele rivalului. Agresivitatea a atins pe cineva nevinovat, iar vinovăția se întoarce asupra celui care a lovit. Freud vede aici intervenția supraeului; psihanalista Melanie Klein ar numi-o reparație: nevoia de a drege ce a stricat propria ură.'},
+ {id:'f-proj',n:'Proiecția',s:'Vedem la alții exact ce nu vrem să recunoaștem la noi.',q:'el face câte o ceartă de asta… ăsta-i marketingul lui',at:'0:11',p:'Rivalul e acuzat că face scandal pentru reclamă, chiar în cearta care, filmată și postată cu #viral, devine ea însăși reclamă. Proiecția nu înseamnă că acuzația e falsă, ci că ea ajută și la a ține la distanță propria implicare.'},
+ {id:'f-mase',n:'Grupul și liderul',s:'Un grup se adună în jurul unui lider; cearta e despre cine ocupă locul acela.',q:'a dat dedicație Regele',at:'0:31',p:'În „Psihologia maselor și analiza eului”, Freud arată că un grup se ține laolaltă prin admirația comună pentru un lider. Lumea manelelor are titluri („Regele”, „șeful”), iar o dedicație de la „Rege” valorează ca o încoronare. De aici importanța uriașă a unui cuvânt.'}
+];
+const L=[
+ {id:'l-oglinda',n:'Stadiul oglinzii',s:'Ne vedem pe noi înșine în rival și de aceea vrem să-l distrugem.',q:'tu mă faci pe mine bulangiu… înjură-te tu',at:'1:34',p:'Copilul își descoperă „eul” privindu-se în oglindă sau în alt om. De atunci, celălalt ne completează, dar ne și ia locul: „ori eu, ori tu”. Insultele circulă ca într-o oglindă (tu mă faci, eu te fac, înjură-te tu), fiecare întorcând exact ce a primit. Este linia roz din schemă.'},
+ {id:'l-s1',n:'Semnificantul-stăpân',s:'Un singur cuvânt („șeful”) ține în picioare toată identitatea.',q:'eu dacă nu mai cânt, tot șefu tău sunt',at:'2:34',p:'„Șeful” nu descrie ceva măsurabil, dar organizează tot discursul. Titlul trebuie apărat chiar și când realitatea (boala, faptul că nu mai poate cânta la fel) îl contrazice. Cuvântul promite o identitate completă; faptul că trebuie repetat arată că promisiunea nu se ține singură.'},
+ {id:'l-altul',n:'Marele Altul',s:'Nu vorbim doar unul cu altul, ci pentru cei care privesc.',q:'lumea degeaba zice…',at:'0:27',p:'Marele Altul e „locul” limbajului, al regulilor și al recunoașterii: „lumea”, „Regele”, publicul live, comentariile. Live-ul pe TikTok face vizibil acest al patrulea personaj: spectatorii sunt adevăratul destinatar al certei.'},
+ {id:'l-dovada',n:'Cererea de dovadă',s:'Cerem dovezi tocmai acolo unde nicio dovadă nu ne poate liniști.',q:'dovedește, mă… dacă dovedești, nu-ți dau și bani?',at:'2:18',p:'„Dovedește!” cere un adevăr garantat din afară. Lacan spune că nu există o instanță supremă care să certifice definitiv ce spun alții despre noi. Bârfa despre soție lovește exact acolo unde nicio dovadă nu ajunge; de aceea doare mai tare decât orice înjurătură.'},
+ {id:'l-falus',n:'Falusul ca simbol',s:'Insultele sexuale sunt, de fapt, o luptă pentru cine „are puterea”.',q:'eu sunt valoare',at:'2:42',p:'La Lacan, falusul nu e organul, ci simbolul puterii și al valorii: cine „îl are” și cine nu. Toate injuriile sexuale din clip încearcă să-l pună pe celălalt în poziția slabă și pe sine în cea tare („eu sunt valoare”).'},
+ {id:'l-femeie',n:'Iubirea ca loc vulnerabil',s:'Ce iubim cel mai mult e și locul unde suntem cei mai expuși.',q:'eu iubesc pe fata asta din prima secundă… e viața mea',at:'3:21',p:'Linia roșie e vorba despre soție. Lacan spune că a iubi înseamnă „a da ce nu ai”: îți pui propria lipsă în celălalt, care devine „viața mea”. A atinge persoana iubită înseamnă a atinge chiar punctul tău sensibil. După acuzație, tonul trece de la atac la declarație de iubire.'},
+ {id:'l-real',n:'Realul care taie scena',s:'Viața reală (boala, o nuntă, o oră fixă) întrerupe spectacolul.',q:'într-o oră am și tratamentul de făcut',at:'3:45',p:'Telefonul „Turcului” aduce o nuntă, o oră, un tratament: corp, timp, obligații. Ce nu încape în jocul titlurilor revine ca realitate și oprește, pentru un moment, spirala. Tandrețea care urmează vine din această ieșire din oglindă.'},
+ {id:'l-tata',n:'Al treilea și Legea',s:'O ceartă „în oglindă” se oprește doar când intervine un al treilea cu o regulă.',q:'copiii n-au nicio vină… trebuia de acolo să se oprească',at:'4:20',p:'Doi rivali nu se opresc singuri. Îi oprește cineva care vorbește în numele unei reguli: copiii nu se ating, familia nu intră în ceartă. Lacan numește asta funcția paternă sau „Numele-Tatălui”: limita care face posibil ca rivalii să trăiască unul lângă altul.'}
+];
+const P=[
+ {id:'p-hegel',n:'Lupta pentru recunoaștere',w:'Hegel (1770–1831)',s:'Omul nu vrea doar să trăiască, vrea să fie recunoscut de alt om. Doi care vor asta în același timp ajung să se lupte.',q:'atunci am spus, mă, „pentru șefu’”',at:'0:34',p:'În „Fenomenologia spiritului”, Hegel descrie două conștiințe care cer fiecare să fie recunoscute și intră într-o luptă din care una iese „stăpân”, cealaltă „sclav”. Ironia: stăpânul depinde de sclav, pentru că recunoașterea valorează doar cât valorează cel care o dă. De aceea „șeful” are nevoie ca celălalt să fie „fraier”, dar și ca părerea lui să conteze.',z:'doi colegi care se ceartă cine a avut ideea în ședință: nu proiectul contează, ci cui i se mulțumește.'},
+ {id:'p-kant',n:'Omul ca scop, nu ca unealtă',w:'Kant (1724–1804)',s:'Nu folosi niciodată un om doar ca mijloc pentru scopul tău.',q:'copiii n-au nicio vină',at:'4:22',p:'Imperativul categoric al lui Kant cere să tratăm fiecare om ca scop în sine, niciodată doar ca mijloc. Când copiii și soțiile sunt trași în ceartă „ca să te oftic pe tine” (2:00), devin muniție. Mediatorul face, fără să știe, un argument kantian: copiii au demnitate proprie și nu fac parte din duel.',z:'părinții divorțați care își transmit reproșurile prin copii.'},
+ {id:'p-nietz',n:'Voința de putere și resentimentul',w:'Nietzsche (1844–1900)',s:'Oricine vrea să se afirme; cine se simte rănit poate începe să urască din neputință.',q:'eu sunt valoare',at:'2:42',p:'Nietzsche vede în multe gesturi „voința de putere”: nevoia de a crește și de a te afirma. Descrie și resentimentul, ura celui care se simte coborât și se răzbună prin vorbe și umilire. Clipul le are pe amândouă: afirmarea („tot șeful tău sunt”) și reproșul amar (celălalt a urcat „prin marketing”, nu prin talent). Întrebarea lui Nietzsche: cine vorbește din forță și cine din rană?',z:'comentatorul care scrie „e supraevaluat” sub fiecare postare a unui artist de succes.'},
+ {id:'p-schop',n:'Ultimul truc: atacul la persoană',w:'Schopenhauer (1788–1860)',s:'Când simți că pierzi o dispută, treci de la subiect la jignirea omului.',q:'fraier cu marketingul lui',at:'0:14',p:'În cărticica „Arta de a avea întotdeauna dreptate”, Schopenhauer adună 38 de trucuri folosite în dispute. Ultimul: când adversarul e mai tare, devii personal, jignitor, grosolan. Cearta pornește de la un argument (cine își face reclamă din scandal) și coboară repede la acest truc. Schopenhauer mai spune că în noi lucrează o „voință” oarbă care nu se satură: o victorie nu liniștește, ci cere alta.',z:'discuția de pe Facebook care începe despre politică și se termină cu „ai văzut cum arăți?”.'},
+ {id:'p-camus',n:'Sisif și absurdul',w:'Albert Camus (1913–1960)',s:'Repetăm gesturi care nu duc nicăieri; libertatea începe când ne dăm seama de asta.',q:'asistăm la discuția asta de vreo 7-8 zile',at:'5:04',p:'Sisif urcă bolovanul, bolovanul cade, Sisif o ia de la capăt. Cearta durează „7-8 zile, 10 zile”: aceleași insulte, aceleași jurăminte, același rezultat. Pentru Camus, absurdul apare când cerem sens de la o lume care tace. Dar el propune și revolta lucidă: să vezi cercul și să-ți alegi o limită. „Ai făcut destule, Florin, să mai facă și alții” e o mică invitație la luciditate.',z:'aceeași ceartă de familie la fiecare Crăciun.'},
+ {id:'p-dosto',n:'Omul din subterană',w:'Dostoievski (1821–1881)',s:'Orgoliul rănit ne face să ne cerem scuze și, în aceeași frază, să insistăm că avem dreptate.',q:'cer scuze, Turcule, da’ eu am dreptate',at:'3:58',p:'Eroul din „Însemnări din subterană” e mândru și umilit în același timp: se ceartă, regretă, apoi se răzbună iar. Clipul are același du-te-vino: „să mă ierte fetele alea”, apoi iar insultă; „cer scuze”, apoi „da’ eu am dreptate”. Dostoievski arată că omul nu e mereu rațional: uneori preferă să sufere decât să piardă fața. În „Frații Karamazov” apare ideea că „fiecare e vinovat pentru toți”.',z:'„îmi pare rău, dar…”, unde „dar”-ul anulează scuza.'},
+ {id:'p-girard',n:'Dorința mimetică',w:'René Girard (1923–2015)',s:'Dorim ce dorește celălalt; de aceea cei care seamănă se ceartă cel mai tare.',q:'de câte ori am vrut să fac câte o melodie de asta',at:'0:06',p:'Girard spune că nu dorim lucrurile direct, ci prin alții: vreau ce vrea modelul meu. Când modelul devine rival, apare conflictul. Doi artiști din aceeași lume vor exact același loc. Girard ar observa și căutarea unui „țap ispășitor”, cineva asupra căruia se descarcă toată tensiunea grupului.',z:'doi frați care vor aceeași jucărie doar pentru că o vrea celălalt.'},
+ {id:'p-hobbes',n:'Cele trei cauze ale certei',w:'Thomas Hobbes (1588–1679)',s:'Oamenii se ceartă pentru câștig, din neîncredere și pentru glorie.',q:'el și-a făcut marketing',at:'0:08',p:'În „Leviathan” (capitolul 13), Hobbes numește trei cauze ale conflictului: competiția (câștigul), neîncrederea (siguranța) și gloria (reputația). Le găsim pe toate: banii și marketingul, frica de a fi „dat foc” de alții și, mai ales, gloria: cine e „șeful României”. Fără o autoritate acceptată de toți, spune Hobbes, conflictul nu se oprește singur.',z:'doi vecini care se ceartă pe un loc de parcare, apoi pe „respect”.'},
+ {id:'p-arist',n:'Mânia cu măsură',w:'Aristotel (384–322 î.Hr.)',s:'Să te superi nu e greșit; greu e să te superi pe cine trebuie, cât trebuie și cum trebuie.',q:'când vreau să te înjur, nu te înjur de fusta mă-tii',at:'4:09',p:'În „Etica nicomahică”, Aristotel spune că virtutea stă la mijloc între extreme. Mânia e firească atunci când ești nedreptățit, dar devine viciu când trece măsura. Mediatorul spune exact asta: și înjurătura are limite (nu mama, nu copiii). E o etică a măsurii, chiar și în ceartă.',z:'poți să te superi pe un coleg pentru o greșeală fără să-l faci de râs în fața tuturor.'},
+ {id:'p-sartre',n:'Privirea: „infernul sunt ceilalți”',w:'Jean-Paul Sartre (1905–1980)',s:'Sub privirea altora devenim un personaj din care e greu să mai ieșim.',q:'din margine, pentru că asistăm…',at:'5:00',p:'În piesa „Cu ușile închise”, trei personaje sunt condamnate să se privească unul pe altul la nesfârșit. Sartre nu spune că oamenii sunt răi, ci că privirea lor ne fixează într-un rol. Într-un live, mii de priviri îl fixează pe fiecare în rolul lui: dacă dai înapoi, pierzi fața în fața tuturor.',z:'singur cu cineva poți ceda ușor; cu lume de față, mult mai greu.'},
+ {id:'p-debord',n:'Societatea spectacolului',w:'Guy Debord (1931–1994)',s:'Tot mai mult din viață se trăiește ca spectacol privit de alții.',q:'da, voi să mă iertați',at:'3:00',p:'Debord scria în 1967 că relațiile dintre oameni trec tot mai mult prin imagini. Cearta din clip nu doar se întâmplă: e transmisă live, decupată și pusă pe TikTok cu #viral. Chiar acuzația de la început („își face marketing din certuri”) e despre spectacol. Iar scuza se adresează publicului („voi să mă iertați”), nu rivalului.',z:'o ceartă de cuplu postată pe stories.'}
+];
+const A=[[4,13,'f-proj'],[6,8,'p-girard'],[8.5,11,'p-hobbes'],[14.5,15,'p-schop'],[16,19,'f-narc'],[27,30,'l-altul'],[31,32,'f-mase'],[34,39,'l-s1'],[34,36,'p-hegel'],[41,44,'p-schop'],[60,61,'f-supra'],[76,80,'l-femeie'],[94,97,'l-oglinda'],[106,109,'f-supra'],[109,111,'f-cast'],[115,120,'f-vina'],[119,121,'p-kant'],[121,124,'f-cast'],[127,130,'l-dovada'],[138,141,'l-dovada'],[146,152,'f-cast'],[154,158,'l-s1'],[162,164,'l-falus'],[162,164,'p-nietz'],[177,178,'p-camus'],[180,181,'p-debord'],[201,205,'l-femeie'],[209,212,'l-real'],[225,228,'l-real'],[234,239,'f-amb'],[238,240,'p-dosto'],[249,254,'l-tata'],[249,252,'p-arist'],[262,264,'p-kant'],[300,323,'l-altul'],[300,301,'p-sartre'],[304,305,'p-camus']];
+const ARC=[[0,'Acuzația: „își face marketing din certuri”'],[27,'Titlul disputat: „șeful României”, „Regele”'],[41,'Escaladare: proxenet, jurăminte pe familie'],[76,'Linia roșie: „vorbește de nevasta mea”'],[106,'Blestemul: „să mori fără copii”'],[154,'Rana: „dacă nu mai cânt, tot șeful tău sunt”'],[201,'Declarația de iubire pentru soție'],[208,'Telefonul „Turcului”: viața reală întrerupe'],[249,'Mediatorul: „copiii n-au nicio vină”'],[289,'Publicul vorbește „din margine”']];
+const GL=[['Inconștient','Partea minții pe care nu o vedem direct, dar care ne influențează vorbele și faptele.'],['Eu, Sine, Supraeu','La Freud: Sinele vrea, Supraeul interzice și judecă, Eul negociază între ele și realitate.'],['Pulsiune','O forță interioară care împinge spre ceva: plăcere, apropiere sau agresivitate.'],['Proiecție','Să vezi la altul ce nu accepți la tine.'],['Ambivalență','Iubire și ură față de aceeași persoană, în același timp.'],['Imaginar (Lacan)','Lumea imaginilor și a oglinzii: comparația și rivalitatea „eu sau tu”.'],['Simbolic (Lacan)','Lumea cuvintelor, a regulilor și a titlurilor, care ne dă un loc printre oameni.'],['Real (Lacan)','Ce nu poate fi pus complet în cuvinte: corpul, boala, moartea, întâmplarea.'],['Marele Altul','Locul limbajului și al Legii; „lumea” în fața căreia vorbim.'],['Semnificant-stăpân','Un cuvânt-cheie (ex. „șeful”) pe care se sprijină identitatea cuiva.'],['Recunoaștere (Hegel)','Nevoia de a fi confirmat ca valoros de alt om.'],['Imperativul categoric (Kant)','Regula morală universală: tratează oamenii ca scop, nu doar ca unealtă.'],['Resentiment (Nietzsche)','Ura amară a celui care se simte coborât și nu poate răspunde direct.'],['Absurd (Camus)','Ciocnirea dintre nevoia noastră de sens și lumea care nu răspunde.'],['Dorință mimetică (Girard)','Dorim ce dorește celălalt; de aici rivalitatea.'],['Atac la persoană','Când ataci omul în loc de argumentul lui.']];
+const RF=[
+ ['Introducing Lacan (benzi desenate)','Darian Leader și Judy Groves','u','Lacan explicat cu desene: cea mai ușoară poartă spre oglindă, Marele Altul și Real.'],
+ ['Arta de a avea întotdeauna dreptate','Schopenhauer','u','Câteva zeci de pagini; ultimul truc e exact trecerea de la argument la insultă.'],
+ ['Mitul lui Sisif','Albert Camus','u','Eseu scurt despre absurd și despre repetarea fără sfârșit.'],
+ ['Însemnări din subterană','Dostoievski','u','Roman scurt despre orgoliul rănit și scuzele care nu țin.'],
+ ['Cu ușile închise','Jean-Paul Sartre','u','Piesă de teatru de o oră: „infernul sunt ceilalți”.'],
+ ['Introducere în psihanaliză (prelegeri)','Sigmund Freud','m','Freud explicat chiar de el, pentru publicul larg.'],
+ ['Psihologia maselor și analiza eului','Sigmund Freud','m','Liderul, grupul și de ce un titlu poate conta atât de mult.'],
+ ['Disconfort în civilizație','Sigmund Freud','m','Agresivitatea, vinovăția și narcisismul diferențelor mici.'],
+ ['Genealogia moralei (prima disertație)','Nietzsche','m','Resentimentul și morala „stăpânilor” față de cea a celor răniți.'],
+ ['Întemeierea metafizicii moravurilor','Kant','m','De ce omul e scop, nu unealtă; cartea e scurtă, dar densă.'],
+ ['Etica nicomahică (cartea a IV-a)','Aristotel','m','Mânia cu măsură și blândețea ca virtute.'],
+ ['Leviathan (capitolul 13)','Thomas Hobbes','m','Câteva pagini: competiție, neîncredere, glorie.'],
+ ['Țapul ispășitor','René Girard','m','Dorința mimetică și cum descarcă grupurile tensiunea pe cineva.'],
+ ['Societatea spectacolului','Guy Debord','m','Teze scurte despre viața trăită ca imagine.'],
+ ['Fenomenologia spiritului (stăpân și sclav)','Hegel','g','Original foarte greu: începe cu „Hegel: A Very Short Introduction” de Peter Singer.'],
+ ['Scrieri (eseul „Stadiul oglinzii”)','Jacques Lacan','g','Doar câteva pagini, dar dificile; citește-le după o introducere.']
+];
+const EPS=[
+{id:'prolog',n:0,short:'Nunta din Oltenița',title:'Prolog: Nunta din Oltenița',kind:'yt',yt:'XeoEDzUsTa8',
+ meta:'Filmare de la nuntă, iunie 2024 · postată pe YouTube pe 1 iulie 2024 de „Silidor Salam” · 13:10',link:'https://www.youtube.com/watch?v=XeoEDzUsTa8',linkLabel:'Clipul pe YouTube',
+ syn:'Aici începe totul. Bogdan de la Ploiești îi face lui Florin Salam o dedicație: „șeful României, dar nu pentru mine”. Urmează strigăte și un „du-te acasă”, apoi Salam urcă pe scenă cu discursuri, bani, dedicații și cântece despre dușmani.',
+ note:'Versurile cântecelor nu sunt transcrise și apar ca [cântec]; numele invitaților de la nuntă au fost omise.',
+ kick:'Divanul manelelor · Prolog',
+ trailer:['Iunie 2024. O nuntă „de 10 stele” la Oltenița.','Pe scenă, un cântăreț tânăr face o dedicație. Spune titlul, apoi adaugă trei cuvinte: <em>„dar nu pentru mine”</em>.','Din sală se aude: <em>„Du-te acasă.”</em>','Regele urcă pe scenă. Banii zboară, dedicațiile curg, iar cântecele vorbesc despre <em>dușmani</em>.','Nimeni nu știe încă că din seara asta va porni <em>un război de o lună</em>.'],
+ ttl:'Nunta din Oltenița',
+ beats:[
+ {s:0,e:71,t:'Dedicația',n:'Aici începe totul. Bogdan de la Ploiești face o dedicație și pune în aceeași frază și titlul, și refuzul: „șeful României, dar nu pentru mine”. Din jur, alții strigă titlul și mai tare: „șeful mapamondului”. Lacan ar spune că un singur cuvânt, semnificantul pe care se sprijină o identitate, tocmai a fost pus la îndoială în public. Pentru cine trăiește din titlu, asta e insuportabil.',c:['l-s1','p-hegel','l-altul']},
+ {s:71,e:107,t:'„Du-te acasă”',n:'„Du-te, bă, du-te acasă.” Din clip nu se vede limpede cine o spune, iar Bogdan va declara mai târziu că a plecat singur. Prezentatorul acoperă repede momentul: urmează „cel mai frumos program”. E ritualul nunții care înghite conflictul, ca să nu strice petrecerea.',c:['l-tata','p-arist']},
+ {s:107,e:198,t:'Muzica pornește',n:'Muzica pornește și scena își schimbă stăpânul. Jurământul pe mamă revine, de data asta ca strigăt de petrecere. Freud ar observa cât de repede se transformă tensiunea în euforie: aceeași energie, în altă direcție.',c:['f-amb','f-supra']},
+ {s:198,e:262,t:'Discursul regelui',n:'Acum vorbește Salam. Nu numește pe nimeni, dar pare să-l micșoreze pe rival: „Harry Potter ăla”, „copiii de-ăștia, Gașca Zurli”. Apoi își amintește titlul, „regele României”, și spune că marii artiști „au trecut pe la mine”. Rețineți porecla „Gașca Zurli”: peste două săptămâni, Leo i-o va întoarce. Freud ar numi asta narcisismul diferențelor mici.',c:['f-narc','p-nietz','f-mase']},
+ {s:262,e:330,t:'Programul',n:'Formația urcă pe scenă, iar nunta își reia ritualul: socrii, nașii, mirii, invitații, fiecare numit pe rând. La o nuntă, a fi numit e totul. De aceea o dedicație fără titlu a putut să doară atât de tare.',c:['l-altul','p-hegel']},
+ {s:330,e:362,t:'Cântecul-răspuns',n:'Cântecul ales nu pare întâmplător: e o piesă despre dușmani și prefăcuți care i-au dorit răul. Muzica devine răspunsul pe care cuvintele nu l-au dat. Freud ar numi-o sublimare: agresivitatea transformată în artă, în fața tuturor.',c:['f-proj','p-debord']},
+ {s:362,e:476,t:'Banii',n:'Urmează ritualul banilor: dedicații numărate cu voce tare, de la un milion la douăzeci și cinci. Banii aruncați la nuntă nu sunt doar plată, sunt dovadă publică de rang. Hegel ar spune că e tot recunoaștere, de data asta în bancnote.',c:['p-hegel','f-mase']},
+ {s:476,e:513,t:'Secretul',n:'Și un „secret” spus la microfon: unii au trebuit să treacă întâi pe la el, iar pe alții i-a ajutat deși știa că nu merită. E exact tema pe care Leo o va întoarce împotriva lui: cine pe cine a ajutat și cine a uitat. Aici, Salam își ia rolul binefăcătorului; în episodul 2, Leo îi va cere socoteală pentru același rol.',c:['p-hegel','f-amb']},
+ {s:513,e:591,t:'Dedicațiile continuă',n:'Dedicațiile continuă, pentru socri și pentru miri, iar cântecul despre dușmani revine. Repetiția spune ceva: Freud credea că repetăm mai ales ce n-am terminat de digerat.',c:['f-supra','p-camus']},
+ {s:591,e:622,t:'Născut să fie primul',n:'O altă piesă, despre un om născut ca să fie primul. Pe scenă, cântecul spune ce titlul nu mai poate garanta singur: că locul lui ar fi dat de la naștere. Nietzsche ar vedea aici voința de putere cântată.',c:['p-nietz','l-falus']},
+ {s:622,e:713,t:'Petrecerea merge mai departe',n:'Mai multe dedicații, mai multe nume, mai multă muzică. Nunta merge mai departe ca și cum nimic nu s-ar fi întâmplat. Și totuși, cineva a filmat începutul serii, iar clipul va porni un război de o lună.',c:['p-debord','p-sartre']},
+ {s:713,e:792,t:'Programe separate',n:'Spre final, o idee care spune totul: fiecare cu „programul lui separat”. Doi artiști care nu mai pot împărți aceeași scenă. Aici se termină prologul. Restul îl știm: live-uri, jurăminte, copii și un telefon care oprește cearta, măcar pentru o seară.',c:['l-oglinda','l-tata']}
+ ],
+ lines:`0:01|… mulțumim din suflet. Șeful României, dar nu pentru mine, să moară mama, pentru mine, vă spun sincer. — Hai, hai, bă! — … afară de
+0:09|[muzică]
+0:18|mine. Mulțumim din suflet… — Gata, gata
+0:27|— Șeful… ajunge. Șeful României! Șeful României! Șeful mapamondului! Pe bune, fără nicio
+0:36|șmecherie. — Ține… — Dar șeful meu… ce vorbă… uite
+0:43|ia… ajunge, că nu vrem melodia… Dumnezeul
+0:56|meu… veniți
+1:08|[muzică]
+1:11|Du-te, bă, du-te
+1:25|acasă. Gata. Și bineînțeles, așa cum spune conducerea, frații noștri, vă rugăm frumos: urmează pentru
+1:34|dumneavoastră cel mai frumos program, să fie înțelegere… e frumos la o nuntă de 10
+1:40|stele. Vă mulțumim frumos. Haideți, stimați colegi, să începem și noi programul… să moară măicuța mea,
+1:47|Dumnezeul meu
+1:55|[muzică]
+2:02|Mamă, să moară măicuța mea… să danseze în largul
+2:18|[muzică]
+2:20|lor. Stai așa, tăticule, să pun și eu ăsta aici deoparte, că…
+2:26|[muzică]
+2:44|Dă-i, dă!
+2:46|[muzică]
+2:51|Hai, haide, haide!
+2:54|[muzică]
+3:18|… Florin Salam și orchestra salută toată
+3:25|Oltenița, zona asta, care de 20 de ani… nu să ne prezentăm noi, că știe toată România
+3:31|… n-are rost să vorbesc eu la Harry Potter ăla care
+3:39|strânge șervețele după aici; să vorbesc eu… ce să vorbesc cu copiii de-ăștia, Gașca Zurli, ăștia? Voi știți că vorbesc
+3:47|de regele României, pe bune; nu trebuie să spun, faptele… faptele au venit… cu Titanii
+3:57|României: ce-au avut ei a fost pe la mine în primul rând, știți voi. Da, și va mai
+4:06|fi. Da, normal. Hai, trupa…
+4:14|trupa, da, pe scenă, direct. Da… bun, am și o
+4:22|melodie care se potrivește perfect.
+4:30|[cântec]
+4:41|… conducerea, să facem un program pentru toată nunta asta de 10
+4:49|stele: socru mare, tăicuțul lui, mirele, mireasa, nașii mari, socrii mici și
+4:56|bineînțeles toți invitații prezenți… Da, Romale, ești pregătit? Da.
+5:06|[muzică]
+5:15|Să vină toată lumea, mă, să vină toată
+5:22|[muzică]
+5:26|lumea!
+5:30|[cântec]
+6:02|… atențiune mare: învingătorul! 1 milion de la învingătorul… 2 milioane, 3 milioane, 4
+6:11|milioane, 5 milioane, 6 milioane, 7 milioane, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+6:21|20, 21, 22, 25, 26…
+6:26|[muzică]
+6:29|… producătorul, mă, producătorul…
+6:37|milioane pentru toată petrecerea, pentru familie… cei mai frumoși, cei mai eleganți,
+6:46|cel mai elegant cuplu, pe bune. Aha. Și nu ne lipsește absolut
+6:52|nimic. Pentru nașii mari… pentru nașii…
+7:00|… cei mai frumoși și cei mai valoroși… sărut mâna. Pentru…
+7:10|… România… 30, 40,
+7:22|50… pentru… valorosul
+7:29|și familia lui cea mai frumoasă: 50 de milioane, 60 de milioane. Sărut mâna.
+7:42|[muzică]
+7:56|Și partea asta, lui socru mare, cu respect, și de la F.S., pentru toți ăștia care-a
+8:04|trebuit să treacă pe la mine mai întâi ca să audă… așa e. Băi, dar să vă mai spun un secret: mulți
+8:13|care au meritat, n-am cerut nimic în schimb; alții care n-au meritat și i-am ajutat, că așa am vrut eu, și deși știam
+8:21|că nu merită… ne-am luat tot… pentru 10 vieți, dar nu
+8:28|știau ei. Una, două, una, 2, 3!
+8:33|[aplauze, muzică]
+8:46|Și atențiune: pentru mică și pentru ginerică… pentru
+8:54|… a dat socru mare, învingătorul…
+9:01|[cântec]
+9:28|[muzică]
+9:51|[cântec]
+10:22|Haide… de la cumătra mea mai mare, cumătra
+10:31|mare, măicuța lu' socru mare, doamna… boieroaica,
+10:39|… cel mai modern… și pentru…
+10:49|… 100. Sărut mâna. Una, două, una, două, 3, și!
+11:00|[muzică]
+11:02|Haide, haide, haide!
+11:10|[cântec]
+11:53|… programul… separat, și respect și valoare… am și eu
+12:02|programul meu separat, programul tău e separat. Aha. … pentru domnul învingătorul, inima lui,
+12:11|… socru mare, socru mic și pentru nașii mari din seara asta
+12:18|[cântec]
+13:09|… ce baterie!`},
+
+{id:'ep1',n:1,short:'„Șeful României”',title:'Episodul 1: „Șeful României”',kind:'video',src:'video.mp4',
+ meta:'Live TikTok, iulie 2024 · 5:25 · repostat de @viralvibeszone21',link:'https://vm.tiktok.com/ZN8x7Ewvj/',linkLabel:'Clipul pe TikTok',
+ syn:'Florin Salam intră în live. Cearta pornește de la „marketing” și de la un titlu, „șeful României”, apoi alunecă spre soții, copii, blesteme și jurăminte. O oprește un telefon despre o nuntă și vocea unui mediator.',
+ kick:'Divanul manelelor · Episodul 1',
+ trailer:['Vara lui 2024. La o nuntă din Oltenița, o dedicație i-a lăsat pe dinafară un singur cuvânt: <em>„șeful”</em>.','Câteva săptămâni mai târziu, cel numit de fani <em>„regele manelelor”</em> intră în live.','Rivalii lui spun că face scandal pentru reclamă. El spune că i s-a vorbit de <em>nevastă</em>.','În seara asta zboară jurăminte, blesteme și cuvinte care nu se mai pot lua înapoi.','Până când sună <em>telefonul</em>.'],
+ ttl:'Șeful României',
+ beats:[
+ {s:0,e:20,t:'Marketingul',n:'Primul cuvânt al episodului e o poruncă: „resemnează-te”. Urmează acuzația: rivalul și-ar face reclamă din certuri. Ironia e că acuzația de marketing e rostită într-un live care va deveni, la rândul lui, viral. Freud ar numi-o proiecție; Girard, rivalitatea celor care vor același lucru.',c:['f-proj','p-girard','p-hobbes']},
+ {s:20,e:41,t:'Titlul',n:'Ajungem la miezul poveștii: „șeful României”. Salam spune că nu el și-a dat titlul, ci „Regele” i l-a dat într-o dedicație. Și își recunoaște motivul: nu-i plăcea tupeul celuilalt. Pentru Hegel, asta e lupta pentru recunoaștere: nu banii contează, ci cine e numit primul.',c:['p-hegel','l-s1','f-mase']},
+ {s:41,e:69,t:'Acuzațiile',n:'Tonul coboară. Apar porecle, o acuzație de proxenetism și primul jurământ: „să moară familia mea”. Când cuvântul simplu nu mai e crezut, e pusă în joc familia. Atenție: sunt acuzații spuse la nervi, nu fapte dovedite.',c:['f-supra','p-schop']},
+ {s:69,e:80,t:'Linia roșie',n:'Intră în poveste un nou personaj, Ginel, care l-ar fi ajutat pe rival. Și apare fraza care schimbă tot: „vorbește de nevasta mea”. De aici, cearta nu mai e despre muzică.',c:['l-femeie']},
+ {s:80,e:104,t:'Oglinda',n:'Insultele circulă ca într-o oglindă: tu mă faci, eu te fac, înjură-te tu. Lacan ar spune că suntem pe axa imaginară, doi bărbați care se văd unul în altul. Schopenhauer ar zice că e ultimul truc al oricărei dispute: când argumentul se termină, începe jignirea.',c:['l-oglinda','p-schop']},
+ {s:104,e:126,t:'Blestemul',n:'Cel mai greu moment: blestemul „să mori fără copii”. Și imediat, o retragere: „să mă ierte fetele alea”. În câteva secunde vedem agresivitatea și vinovăția lucrând una după alta, exact cum le descria Freud.',c:['f-cast','f-vina','p-kant']},
+ {s:126,e:153,t:'Dovada',n:'„Dovedește!” Salam cere probe pentru ce s-a spus despre soția lui și pune bani la bătaie. Lacan spune că nicio dovadă nu poate liniști o asemenea rană, pentru că ea lovește acolo unde cuvintele nu ajung.',c:['l-dovada']},
+ {s:153,e:177,t:'Rana',n:'Sub armură se vede rana: „dacă nu mai cânt, tot șeful tău sunt”, „eu sunt valoare”. Un om care pune titlul înaintea vocii. Nietzsche ar întreba: vorbește din forță sau din teama de a o pierde?',c:['l-s1','l-falus','p-nietz']},
+ {s:177,e:199,t:'Publicul',n:'O voce din jur îl oprește: „ai făcut destule, Florin”. Iar el se întoarce spre spectatori: „voi să mă iertați”. Debord ar spune că scuza nu mai e pentru rival, ci pentru public. Live-ul e scena.',c:['p-debord','p-camus','l-altul']},
+ {s:199,e:208,t:'Iubirea',n:'Apoi, o frază neașteptată: „eu iubesc pe fata asta, din prima secundă”. În mijlocul furtunii, o declarație de iubire. Lacan: ce iubim cel mai mult e și locul unde suntem cei mai expuși.',c:['l-femeie']},
+ {s:208,e:238,t:'Telefonul',n:'Sună telefonul. „Turcul” întreabă de o nuntă. Dintr-odată intră în cadru viața reală: o oră, o mireasă, un tratament medical. Și tonul se schimbă complet: „te iubesc, bă, să-ți trăiască copilașii”. Freud ar numi asta ambivalență.',c:['l-real','f-amb']},
+ {s:238,e:249,t:'Scuza cu „dar”',n:'„Cer scuze, Turcule, da’ eu am dreptate.” Dostoievski a scris o carte întreagă despre acest „dar”: scuza care se oprește la jumătate, ca orgoliul să rămână în picioare.',c:['p-dosto']},
+ {s:249,e:283,t:'Mediatorul',n:'Intră un mediator. Spune că și înjurătura are reguli: nu mama, nu copiii. Aristotel ar fi de acord, mânia are o măsură. Kant ar adăuga: copiii nu sunt arme. E al treilea care pune limita.',c:['l-tata','p-arist','p-kant']},
+ {s:283,e:326,t:'Din margine',n:'Ultimul cuvânt îl au spectatorii. Flavius, din America, spune că urmăresc cearta „de 7–8 zile”. Ca Sisif: același bolovan, urcat și coborât zi de zi. Episodul se încheie aici, dar cearta, vom vedea, continuă.',c:['p-sartre','p-camus','l-altul']}
+ ]},
+{id:'ep2',n:2,short:'Răspunsul lui Leo',title:'Episodul 2: Răspunsul lui Leo',kind:'yt',yt:'_XjednXqL2o',
+ meta:'Live cu Leo de la Kuweit și Nicoiu Ginel · postat pe YouTube pe 13 iulie 2024 de „Clipul Zilei” · 16:11',link:'https://www.youtube.com/watch?v=_XjednXqL2o',linkLabel:'Clipul pe YouTube',
+ syn:'Leo de la Kuweit răspunde în live, alături de Nicoiu Ginel. Îl provoacă pe Salam la un duel pe scenă, îl acuză de lucruri grave și revine mereu la un singur punct: ce s-a spus despre copilul lui.',
+ kick:'Divanul manelelor · Episodul 2',
+ trailer:['Viața lui Leo era liniștită. Cânta la nunți și creștea o fetiță de <em>un an</em>.','Spune că ani la rând i-a fost alături lui Salam, fără să-i ceară <em>niciun ban</em>.','Până când, într-un live, s-a vorbit despre <em>copilul lui</em>.','Acum Leo îl acuză pe Salam de „sticlă” și spune că a uitat <em>cine i-a fost alături</em>.','Și promite: <em>„mă războiesc cu tine toată viața”</em>.'],
+ ttl:'Răspunsul lui Leo',
+ beats:[
+ {s:0,e:30,t:'Provocarea',n:'Leo nu începe cu o înjurătură, ci cu o provocare: un duel pe scenă, „să cântăm amândoi”. Apoi lovește unde doare un artist: „cânți melodii de acum 20 de ani”. E lupta dintre generații, spusă în limbaj de nuntă.',c:['p-hegel','p-girard']},
+ {s:30,e:78,t:'Acuzațiile grele',n:'Aici apar cele mai grave acuzații: droguri, „sticla”, vocea pierdută. Sunt afirmațiile lui Leo, făcute la nervi, într-un live, nu fapte dovedite. Observați unde țintește atacul: corpul și vocea, exact instrumentul de care depinde identitatea unui cântăreț.',c:['f-cast','p-schop']},
+ {s:78,e:119,t:'Datoria',n:'Apare tema acestui episod: recunoștința. Leo spune că l-a salvat de multe ori și nu i-a cerut nimic. Hegel ar recunoaște mișcarea: cel care a servit îi cere stăpânului să-și recunoască datoria.',c:['p-hegel']},
+ {s:119,e:150,t:'iPhone 3GS',n:'O metaforă de secolul nostru: „tu ești iPhone 3GS, eu sunt iPhone 15 Pro Max”. Lupta nu mai e între oameni, ci între versiuni. Nietzsche ar vedea voința de putere; Freud, fiul care vrea să-l depășească pe tatăl simbolic.',c:['p-nietz','l-s1']},
+ {s:150,e:174,t:'Nu vă băgați',n:'Leo le cere tuturor să nu intervină: „e cearta mea cu Florin Salam”. Vrea un duel curat, doi la doi, adică exact opusul unui mediator. Lacan ar spune că oglinda nu suportă un al treilea.',c:['l-oglinda']},
+ {s:174,e:198,t:'„Te postez”',n:'Amenințarea cu dovezi: „stai că te postez”. În era rețelelor, arma nu mai e pumnul, ci clipul. Sartre: privirea celorlalți devine tribunal.',c:['p-sartre','l-dovada']},
+ {s:198,e:230,t:'Fetița de un an',n:'Iată miezul: fetița lui Leo, de un an. Pentru că s-a vorbit despre copilul lui, iertarea e refuzată „toată viața”. Și totuși, aproape în aceeași frază: „te-am iubit”. Ambivalența, din nou: ura cea mai mare vine din iubirea rănită.',c:['f-amb','p-kant']},
+ {s:230,e:270,t:'„Sună-mă bărbătește”',n:'Leo îi reproșează lui Salam exact ce face și el: cearta pe live. Cere un telefon „bărbătește”, între patru ochi. Dar o cere tot în live. Debord ar zâmbi.',c:['p-debord','f-proj']},
+ {s:270,e:308,t:'A crescut ursul',n:'„A crescut ursul, a crescut leul. Te mănânc.” E imaginea celui mic care a crescut și îl înfruntă pe cel mare. Freud ar vedea aici o scenă oedipiană: fiul simbolic care vrea locul tatălui.',c:['f-cast','p-nietz']},
+ {s:308,e:345,t:'Nevestele',n:'Întâi ironii la haine, la blugii largi ai „regelui”. Apoi motivul real: „cum și-a permis să vorbească el de nevestele noastre”. Aceeași linie roșie ca în episodul 1, trecută acum din cealaltă parte.',c:['l-femeie']},
+ {s:345,e:379,t:'„Dumnezeu ți-a luat”',n:'Leo amintește originea comună, „tot de la țară ești”, sărăcia de la început. Apoi o sentință aproape biblică: „Dumnezeu ți-a dat prea mult și ți-a luat”. Ideea pedepsei pentru orgoliu e veche cât tragedia greacă: întâi trufia, apoi căderea.',c:['f-supra']},
+ {s:379,e:428,t:'Dușmanul tuturor',n:'„Eu nu-ți vorbesc de familia ta”, spune Leo, după ce tocmai a vorbit. Apoi îl acuză pe Salam că a fost dușmănos cu toți marii colegi. Girard ar vedea țapul ispășitor: rivalul în care se adună toate conflictele unei lumi.',c:['p-girard','f-proj']},
+ {s:428,e:461,t:'Cutremurul',n:'Provocarea revine, tot mai teatral: „într-o secundă vine cutremurul”. Cearta se mută din cuvinte în promisiunea unui spectacol. Duelul devine el însuși reclamă.',c:['p-debord']},
+ {s:461,e:519,t:'Tata și nașul',n:'Intră o altă voce, despre „tata” și despre „Caiac”, nașul familiei: genealogia intră în ceartă. Leo spune că are 29 de ani și „arme în plus”. Și totuși recunoaște: „ai creat ceva frumos în România”. Între insulte, un omagiu.',c:['f-mase','f-amb']},
+ {s:519,e:553,t:'Sticla și copilul',n:'Aici e fraza care explică tot episodul: Salam ar fi spus că fetița nu e a lui Leo. Leo răspunde cu acuzația pe care o tot repetă, „sticla”. Doi bărbați care se lovesc unde doare mai tare: unul în paternitate, celălalt în corp.',c:['f-cast','p-kant']},
+ {s:553,e:606,t:'„Te-am divinizat”',n:'„Te-am iubit, te-am divinizat, dar ești prea obraznic.” Idolul care dezamăgește doare de două ori, iar idealizarea care se întoarce în ură e una dintre cele mai vechi teme ale psihanalizei. Banii devin și ei dovadă de valoare: zece, douăsprezece, cincisprezece mii.',c:['f-amb','f-mase']},
+ {s:606,e:663,t:'Culiță și Harry',n:'Leo îi pomenește pe alții, pe Culiță Sterp și pe Harry, și spune că Salam „nu suportă nicio voce din România”. E portretul pe care Nietzsche l-a numit resentiment, pus acum de Leo în seama adversarului.',c:['p-nietz','f-narc']},
+ {s:663,e:720,t:'Generațiile',n:'Leo își cere scuze colegilor și vorbește despre schimbarea de generații. Poate cea mai lucidă frază a lui: timpul trece pentru toți. Camus ar spune că a accepta asta e începutul libertății.',c:['p-camus']},
+ {s:720,e:799,t:'Pariul',n:'Pariul suprem: „dacă tu îmi faci față, mă fac șofer de Uber”. Și cifrele: mii de oameni în live, zeci de mii pe zi. Mulțimea și banii devin oglinda în care se măsoară valoarea. Freud: masele îi dau liderului puterea.',c:['f-mase','l-altul']},
+ {s:799,e:871,t:'Cine a inventat stilul',n:'O voce vorbește despre un tată care nu iartă. Leo spune că el a scos „stilul ăsta” și că toți copiii vor să cânte ca el. E o revendicare de paternitate, de data asta a unui stil muzical.',c:['p-hegel','p-girard']},
+ {s:871,e:924,t:'Frica de Dumnezeu',n:'„Nu ți-e frică de Dumnezeu?” Supraeul, în forma lui cea mai veche, e chemat ca martor. Și o amintire: Salam i-ar fi cerut tehnicianului să-i dea „mai încet” microfonul copilului care cânta prea bine.',c:['f-supra','f-narc']},
+ {s:924,e:972,t:'„Strict pe plan profesional”',n:'Finalul revine la început: „vorbesc strict pe plan profesional”, „vreau să cântăm amândoi”. După 16 minute de acuzații, dorința pare simplă: să fie recunoscut ca egal, pe aceeași scenă. Hegel ar spune că lupta s-a încheiat unde a început, la nevoia de recunoaștere.',c:['p-hegel','l-tata']}
+ ],
+ lines:`0:00|eu vreau să cântăm atât, eu nu vreau nimic de la tine decât să cântăm, așa n-am talent, n-am, cum vrei tu, mă, cine
+0:06|vorbește de talent, mă, el, Gașca Zurli, mă; bă, eu vreau să cântăm amândoi, bă, Gașca Zurli, că tu ai ajuns Gașca Zurli, pe bune, cânți melodii de acum 20 de ani, bă, vreau
+0:15|să știe toată lumea că nu mai ai niciun sistem, nu mai ai nicio melodie nouă, cânți melodii de acum 20 de ani, de când cântam eu cu tine, tot melodiile alea le
+0:23|cânți și acum, n-ai un sistem, n-ai nimic, bă. Hai, băi. Auzi, bă, ce spunea la oameni
+0:30|că noi îl țineam pe el să nu se ajungă la treburi, că nu mai ai un talent, băi Salam de mult, băi, așa vreau să te anunț de acum încolo: Salam de mult, te anunț de
+0:39|acum încolo. Bine ai venit, Salam de mult, nu Salam ăsta din timpurile de azi, că a evoluat muzica prea rău, ai rămas vechi rău. Vorbește frumos tu de mine, că eu te
+0:47|am ajutat pe tine; puneai ochelarii la ochi, erai drogat mort și închideai microfonul și dansai, joc de scenă
+0:54|atât, că nu mai mergea gâtul deloc. De asta faci… nu știi că ți s-a parat gâtul de la fumul de la sticlă? nu
+1:02|știi, știe toată lumea de ce nu mai poți să mai cânți: de la sticlă. tu faci sticlă, tu prăjești drogurile ca să-ți dea
+1:09|bunătatea aia și după aia ți-o dă altfel… tu ești Michael de România, tu
+1:18|ești Michael al nostru, bă, bă, Rabla noastră, bă, șeful nostru. Jură-te tu de câte ori te-am salvat eu pe tine și nu ți-am cerut
+1:26|nimic niciodată, niciun ban, și așa. Tu nu-mi dădeai mie bani, luai tu toți banii; nu știe toată lumea că tu iei toți banii? de asta nu mai… bă, să vă trăiască
+1:34|copiii voștri, de nu v-ați uita și voi la el pe scenă, în afară de Bene Americanul, care îl are, că pe ăla îl mai atinge cu două-trei sute de…
+1:57|[muzică]
+1:59|…de capul tău până nu cânt cu tine, bă; tu ai nervi că am câștigat la spoitori, tu de asta vorbești așa, dar îți arăt eu ție ce înseamnă cântare, pe bune, în zilele de
+2:07|azi, ce înseamnă să-ți dai update; tu ai softul vechi, tu ești iPhone de ăla 3GS, a apărut iPhone 15, eu sunt iPhone 15 Pro
+2:16|Max, mare rău de tot… iPhone 15, mă, e 17, de alea care n-a apărut. Tu știi că ne-am mai nimerit noi amândoi în camere
+2:23|amândoi așa, de stăteam la șprițuri; nu mai băga tu pe alții, tu bagă-te pe tine, bă, că prinzi și tu să cânți
+2:30|cânți atât, restul îi pui pe băieții ăia să cânte, cum mă puneai și pe mine, ai cinci soliști după
+2:37|tine, mă vezi obosit, bă. Frații mei, să vă trăiască, dacă vă băgați niciunul la cearta mea cu Florin
+2:45|Salam, cearta mea cu Florin Salam, să vă trăiască copiii, nici măcar 1%, mă, vă rog din suflet, nu vă băgați, că eu niciodată n-am vorbit, el a fost dușmănos
+2:54|pe mine toată viața lui, ăsta e dușmănos. De asta s-a îmbolnăvit, nu se face bine, că face sticlă, de aia fuge din casă, doarme îmbrăcat ca să fugă din casă. Stai
+3:03|mă, că te postez eu pe tine, ultima dată când am stat noi la Fenicia. Stai că te postez eu pe tine. Acum cât, Ginele, cât e de când am stat la Fenicia? Două
+3:10|săptămâni? nu, două săptămâni, da. Stai, mă, că te postez eu pe tine, când ai venit, când am venit eu și te-am luat de acasă. Dacă nu mă suni să vorbești cu mine
+3:18|personal… eu nu vreau, bă, să-ți cer… tare la fata mea, că fata mea are un an, nu știe… să nu-ți accept iertările toată
+3:26|viața. Unde te-oi prinde, mă războiesc cu tine toată viața; unde te prind, te mănânc. Nu mi-a zis ăla că… a zis că termin… îți
+3:36|arăt eu ție toată viața. Te-am ajutat și am fost lângă tine și nu am zis nimic și te
+3:43|am iubit. Nu mai… îți arăt eu ție. „Ăsta? Tu ai talent mare rău, tu ai talent, tu ești…”
+3:50|Du-te-vino. Da, mă, da, zic eu ție: îți arăt eu ție la prima nuntă acuma, când ne-om
+3:57|întâlni, cântăm, ne batem, ce vrei tu, dar noi doi, atât. Eu vreau eu cu tine, eu cu tine, atât. Dacă te războiești pe live
+4:05|ești… Sună-mă, mă, bărbătește, ne vorbim, nu pe live, stăm pe live-uri; sună-mă, mă, că eu te-am sunat pe tine personal, dacă nu te sun să vină… la prima
+4:13|nuntă… te-am sunat personal pe tine. Eu n-am vrut să intru să mă maimuțăresc pe aici. Tu ai cinci programe pe zi și mai ai timp de TikTok, mă? Florine, mă, tu ai
+4:21|cinci programe pe zi, bă, Michael. Problema e în felul următor, nea Florine: la prima treabă urcă pe scenă cu ăsta, dacă tot ai zis că e ăsta, dacă tu
+4:30|ești cum mai erai tu când te știu eu, că nu mai ești. Nu mai ești cum te… de asta te-ai îmbolnăvit, că te auzi pe YouTube, dai tot la tine când
+4:38|intri: Florin Salam acum 20 de ani bubuia, bubuia, pe bune, bubuia. Între timp a
+4:44|crescut ursul; când a crescut ursul n-ai ce să mai faci. A crescut leul. Te mănânc, te înghit
+4:52|așa, cu totul, cu tot cu pantofii ăia ai tăi de lac, ăia ai tăi cu baretă, să nu ți se umfle picioarele,
+5:01|cu două numere mai mari. Nu mă las de capul tău. De unde? Tu ai postat… De la
+5:08|Fenicia, eu, mă… eu, știi că-ți spun tot de tine. Eu nu stau să-ți fac… dar dacă văd că vorbești prost încontinuu, lasă că te postez când faci sticlă de
+5:15|aia, să vadă lumea. Băi, de ce să nu vorbească? De ce să nu vorbească? Eu nu vreau să vorbească nimic, bă, frații mei, să vă trăiască familia voastră, vreau să
+5:23|ajungă la Florin ăsta cu blugii largi. Are blugii largi în 2025, regele, da, regele are blugi… De aia îl îmbracă ca
+5:32|să nu fie el mai elegant… El are talent, mă, el e talentul României… ce ai și pune ochelarii…
+5:41|cum și-a permis să vorbească el de nevestele noastre? Ai talent, bă, tu ai talent, Florine, să mor eu. Da, a zis că n-ai niciun talent. Așa zice acuma, că n-ai
+5:49|talent. N-am talent? Eu sunt de la țară. Tu tot de la țară ești, de la Valea Dragului, n-aveai unde să dormi, toți am fost; când l-am cunoscut eu, când
+5:58|am fost la ei, dacă n-avea rogojină, loc de geam… Dumnezeu de asta ți-a luat, Dumnezeu de asta ți-a luat, că ești prea rău ca om și ai fost și vei fi în
+6:06|continuare; i-a dat Dumnezeu prea mult… Dumnezeu ți-a dat prea mult și ți-a luat, ți-a luat. Bă, nu vezi ce mai jale,
+6:12|ce mai jale pe ungurește, nu e problemă. Să-ți trăiască
+6:19|toată familia ta, că eu nu-ți vorbesc de familia ta. Eu nu sunt tu, eu nu sunt tu, tu n-ai scrupule în tine. Când ne-om
+6:27|prinde acuma la prima nuntă… iar ai fugit de mine, că vreau să ne intersectăm acum; să nu mai suni tu la copii: „Ia vedeți cine cântă la nuntă”, că ție ți-e frică de
+6:34|oricine acuma, îi pui pe ăștia să sune: „Ia vezi cine e”. Bă, el toată viața lui a fost… dușmanii lui au fost Guță, Adrian și Ștefan; respect, să moară
+6:43|familia mea, pentru oamenii ăștia toată viața. Ginele, ce să zic, de doi ani de zile le pupă mâinile, Sorinel, Adrian,
+6:52|toți, Ștefan, Vijelie, toți, bă, băi, le pupă mâinile încontinuu, frații ăștia… cu oamenii mei, ca
+7:00|să nu cânte, să nu-l rateze, să-l arunce în aer. Și ăia: „lăsați-l, fraților, că e și el într-o stare acuma”. Acolo vreau să ne intersectăm amândoi, să ții minte. Da, mă,
+7:08|du-te și mai ascunde-te de mine… stai cu mine pe scenă așa, mort-copt cum ești tu. Băi, să nu încerci cumva să întorci curul, cum faci
+7:17|tu de obicei, ca să scapi de noi. Stai și tu cu mine pe scenă de acum încolo, să vezi cum vine cutremurul într-o
+7:25|secundă, într-o secundă vine cutremurul pe tine, bă. Tu ai mare… bă, să-ți trăiască fata ta, cum se ruga de noi la
+7:33|Mircea: „nu-l mai pune să cânte cu mine”. Lasă, mă, că nu zic asta. Păi de ce, mă, să nu zic? Păi n-a zis, bă, că n-ai talent?
+7:41|Ai vorbit tu acum, Junior; tu vorbești de tata, că te prindea tata la Craiova, să nu dărâma restaurantele cu tine, când trăia
+7:47|Caiac… când trăia Caiac, nașul lui, nașul nostru, al lui soră-mea și al lui tata și al la toată lumea. Bă,
+7:57|când trăia Caiac, te punea cu tata, că nu te distrugea din orice punct. Și acum, dacă vreau să mă lupt eu cu tine, eu îl pun pe tata să lupte cu tine, că e de
+8:05|o seamă cu el. Tu mai ai vârsta mea? 29 de ani. Ți-ai mai da 30 de ani din viață să ai vârsta mea, să cânți ca mine; tu nu știi că eu am arme în plus
+8:14|de cântare, mai multe ca tine; tu ai o singură armă, veche. Ai inventat, ai creat ceva frumos în România, recunosc, dar
+8:21|gata, ajunge. Ești vechi, ești rabla. Bagă pe Google: rabla, far vechi. Și eu pe băiatul nostru, pe băiatul meu de suflet,
+8:30|pe Lucian Grigoraș, vă pup pe toți, bă, vă pup. Sunt 8.500 de oameni, nu știu, 9.000 de oameni… vă pup. Nu vreau să… eu nu vreau să fac bani aici pe numele lui
+8:39|Salam, dar văd că se ține de mine. Sticlă, ăsta, sticlă murdară… mă rugam de tine ani de zile: lasă sticla, că te vei
+8:47|distruge. De noi spune câți ani de zile mă rugam de tine, mă rugam la Dumnezeu: lasă, bă, sticla, bă, că o să te nenorocești, bă. Și tu vorbești de copilul
+8:57|meu, că nu e copilul meu? Păi tu ești ultimul om… „nu e copilul tău, nu e copilul tău”… dar să spună și el, dacă ultimul băiat al lui, ăsta ultimul,
+9:05|a trecut numele lui pe certificat. Eu nu vorbesc de… eu vorbesc, mă. Nu tu, eu vorbesc. Vorbește tu, eu nu vreau să vorbesc. Salam de mult, intră
+9:13|aici. Nu intră, mă, că… Florine, bă, ți-e frică, mă? Intră aici, sună-ne, mă, personal la telefon,
+9:22|bă. Intră aici. Ai blugi largi, regele, regele, urcă, regele, aici. Regele… de mi-am dorit vreodată
+9:31|în viață să mă cert cu tine. Eu nu… că te-am iubit, te-am divinizat, dar ești prea obraznic. Nu prind la spoitori că-ți deranjez buzunarul? Tu nu știi că așa
+9:40|cum sunt eu, eu cer 10.000, 12.000, 15.000 în străinătate, tu nu știi, ăsta e prețul meu zilnic. Te deranjează la buzunar, ți-am
+9:49|deranjat strada. N-ai ce să-mi faci 20 de ani-lumină de aici încolo, n-ai ce să-mi faci… n-ai cum, decât Dumnezeu: cum ți l-a luat ție, ți l-a dat
+9:58|numărul unu și tot Dumnezeu l-a luat de-ăla, mă, trecut, știi, de-ăla
+10:06|învechit, bă. Frații mei, îmi pare rău de tot că s-a ajuns la asta, dar nu mă lasă. Ce-i cu Culiță, că de-o fi iubit de lume, cum cântă omul, cum nu
+10:16|cântă, e iubit de lume. El n-a vorbit prost de tine niciodată. Tu ai dușmănie pe toate vocile din România, tu nu
+10:23|suporți voci, tu nu suporți nicio voce din România. Ce-i cu Culiță, că… de nu umple un spectacol plin de oameni,
+10:32|de copii, de-ăia… cum îi faci tu, Gașca Zurli? Vin copiii la spectacol la el. Bă, tu nu suporți… tu nu știi că pe tine te deranjează oricine în ziua de azi, bă,
+10:40|oricine. Și Culiță te deranjează pe tine, ai nervi și pe Culiță, că-l iubește pe Culiță lumea… și pe Harry, Harry
+10:48|îl rupe, Harry; tu ai nervi. Ești nebun la cap, ești plin de nervi. Băi, tu faci sticlă, bă. Băi, sticlă… hai că te postez,
+10:56|stai că nu mai… tu știi că deschid ăsta, luăm foc, o să-l deschid
+11:03|pentru că m-ai provocat. Îl deschid. Îmi cer scuze la toți colegii mei, ăștia de vârsta mea, nu ăștia mari, care au dominat. Ăștia sunt… de muncă, n-ai
+11:12|treabă, de muncă oamenii. Așa vorbești de ăștia din generația mea? Îi respect pe toți care își câștigă pâinea pentru familia lor, fiecare cum poate, fiecare
+11:21|cântă cum cântă, pe unul așa l-a lăsat Dumnezeu. Uite, pe mine m-a lăsat Dumnezeu la nunți să bubui nunțile; uite, pe Bogdan de la Ploiești îl iubește toată
+11:29|lumea, uite pe Jador, uite fiecare… tu ai dușmănie pe toți. Dar muzica, cum să-ți spun eu ție, a evoluat
+11:37|foarte mult. Nu mai e timpul tău, nu mai e. De ce nu vrei să te împaci cu gândul că nu mai e era Florin Salam? Nu
+11:45|mai e. Generații noi, tată, schimbarea de generații. Bă, nu mai e, bă, tată. Bă, e update în
+11:53|muzică, bă. Știi câte arme am eu împotriva ta în muzică, bă? Știi câte arme am eu împotriva ta? Mult. Te rog. Amanurile
+12:00|alea, care ești tu de arăbește, turcește… ți-ai da 20 de ani din viață să cânți așa. Te-a înnebunit Dumnezeu, n-ai cum să-mi faci tu față mie.
+12:09|Dacă tu-mi faci față mie, să nu-mi dau demisia, de nu mă bag șofer pe Uber. Dacă tu-mi faci față mie, eu mă bag
+12:16|pe Uber, eu nu mai cânt. Și așa o să mă mai anunț… deci sunt aici 11.000 de oameni, vreau să intre 20.000 de oameni, că vreau
+12:24|să fac și eu anunț: n-o să mă mai cheme Leo de la Kuweit, o să mă cheme nea Vasile de la Craiova, dacă-mi schimbă
+12:31|gâtul cu nimic. Dacă nu te înghit cu tot cu pantofii ăia… cu două numere mai mari. Spoitori, strict spoitori, unde știți că m-ați angajat și pe mine
+12:39|și pe el, să vă trăiască copiii voștri, de nu… să ne faceți și nouă un spectacol de-ăla adevărat, să ne puneți pe amândoi pe scenă. Să vă trăiască copiii voștri, că eu stau în plus:
+12:48|cât m-ați angajat, o oră, două, trei, cât m-ați angajat, stau încă 15 ore în plus
+12:55|la nunta voastră. Dacă nu stau trei zile la nunta voastră… Nu-i mai dați avioane de
+13:02|astea, că n-o să creadă Florin ăsta că stau pe câștig bani aici, că eu câștig bani, iau pe zi 10.000,
+13:12|12.000, iau pe fiecare zi câte 100.000. Dumnezeu deasupra, nu credeam niciodată că iau atâția bani. Dumnezeu, dacă așa
+13:19|vrea Dumnezeu. Sărut mâna lui. Mersi că ai vorbit, băi…
+13:26|Junior, dacă te iartă tata în viața ta, dacă te iartă… Mamă, câte cadouri în ăștia, bă! Stați că nu mai văd comentariile, că
+13:33|sunt foc de comentarii. Stai acolo. Dacă te iartă tata în viața lui… dacă-l iert pe ăsta… care… ai stat în picioarele
+13:40|lui toată viața, de pocnea din degete și erai în picioarele lui, milog. Aha. Când îți spuneam, când îți spuneam eu ție: dă-l,
+13:48|milogul ăsta. Hai, mă, că te fac eu pe tine, bă, Salam de mult. Hai că te fac eu pe tine, nea Florine. Nu te fac copiii pe la
+13:56|spoitori „nea Florin”, că ai îmbătrânit: „nea Florine, cântă-ne și nouă o melodie”. Auzi, „nea Florine”! Aoleu. Dacă aș mai cânta, m-aș
+14:04|lăsa… ce mai… până la așa…
+14:15|toți copiii care se nasc acuma cântă stilurile astea acuma; noi le-am scos, eu am scos stilul ăsta, mă mândresc că l-am scos. Toți copiii ăștia vor să
+14:24|cânte ca mine, nu mai vor să cânte ca tine. Toți copiii care mă aud vor să cânte ca mine, și lente, și manele, și
+14:31|tot. N-ai, mă, ce să-mi faci tu mie, n-ai ce să-mi faci tu. Eu și ăsta, Ginel… dar n-am fost frații tăi? Bă, bă, ți-e Dumnezeu, bă?
+14:40|Ție nu ți-e frică de Dumnezeu, tu n-ai frică de Dumnezeu, tu n-ai, bă, tu n-ai.
+14:47|Ăsta de nu sunai la lume să întrebe, să întrebe cine cântă acolo. Bine, nu e problemă, ne vedem, mă,
+14:56|curând, cât mai durează, că intră zilele în sac: azi, mâine, poimâine. Ori cântăm, ori… să vezi cum se
+15:03|cântă, să vezi cum se cântă în timpurile de azi, nu Salam de mult. Cum cântai tu atunci era bine dacă rămâneai așa. Nu, mă,
+15:11|fraiere, că te punea lumea să cânți, dădeai microfonul… „Gică, că tare era”… de el făceai semnul: „Sile, cu stația, să-l dea
+15:18|încet, băi, dați-l încet pe copilul ăsta”. Toată viața ți-a fost așa de mine. Mamă, cât o să te chinui eu pe tine la
+15:24|cântare. Aoleu. Unde te-oi prinde pe scenă… și poți să ai 5 milioane de voci, când oi
+15:32|da drumul la microfon… Eu nu vreau să vorbesc… vorbesc pe plan muzical, profesional. Eu nu vorbesc
+15:40|de… că nu sunt, Doamne ferește… Pe mine m-a făcut tata lăutar, mama
+15:47|la fel, de lăutar. Nu suntem… noi suntem smardoi, nu suntem mafioți, nu suntem nimic, mânca-v-aș… Eu sunt lăutar, eu vorbesc strict pe plan
+15:54|profesional. Eu vreau să cântăm amândoi, eu… un spectacol, eu bag toți banii să cântăm amândoi. Știi că vreau să cântăm
+16:02|amândoi 15 ore? Vreau să cânt cu tine la aceeași intensitate cum cântai tu de mult.`}
+];
+const TL=[
+ {d:'iunie 2024',h:'Nunta din Oltenița și dedicația',p:'Florin Salam și Bogdan de la Ploiești cântă la aceeași nuntă. Într-o dedicație, Bogdan spune „Șeful României, afară de mine”. Salam reacționează pe loc, iar presa scrie că Bogdan ar fi fost dat afară. Bogdan neagă: spune că a plecat singur.',s:'Prolog (YouTube, Silidor Salam, 1 iul. 2024); Pro TV, WOWbiz, BZI'},
+ {d:'1 iulie 2024',h:'Cele două versiuni',p:'Salam, pe rețele: „să zică mersi că nu i-au dat ăia două, trei palme”. Bogdan, pe TikTok: „Florin Salam este regele României, pe bune”, dar spune că Salam a încercat să-l înjosească și încheie cu „iubire, nu război”.',s:'Pro TV (1 iul. 2024), WOWbiz (1 iul. 2024)'},
+ {d:'5 iulie 2024',h:'„A fost o strategie de marketing”',p:'Într-un live alături de impresarul Dan Bursuc, Salam îi spune lui Bogdan: „cu tine a fost o strategie, cum m-ai învățat tu, pentru marketing”. Un TikToker susține că Salam ar fi fost amenințat și că și-ar fi cerut scuze.',s:'WOWbiz (5 iul. 2024)',u:'Scuzele și amenințările nu sunt confirmate'},
+ {d:'~12 iulie 2024',h:'Salam răspunde lui Ginel și lui Leo',p:'Canalele de YouTube care repostează live-uri publică răspunsul lui Salam la acuzațiile lui Nicoiu Ginel, cu titluri ca „Nu am trăit cu nevasta lui Londonezu, info pt Ginel, Leo de la Kuweit”. Din aceeași perioadă e și clipul din Episodul 1.',s:'YouTube: Ciuvică TV, Silidor Salam (12 iul. 2024)',u:'Doar titluri de clipuri, fără presă'},
+ {d:'13 iulie 2024',h:'Leo de la Kuweit și Ginel răspund',p:'Live-ul din Episodul 2: Leo îl provoacă pe Salam la un duel pe scenă, îl acuză de consum de droguri și spune că Salam a vorbit despre copilul lui.',s:'YouTube: Clipul Zilei (13 iul. 2024)',u:'Acuzații nedovedite'},
+ {d:'28 septembrie 2024',h:'„Din nou frați”?',p:'Un clip postat de același canal are titlul „Nicoiu Ginel, Florin Salam și Leo de la Kuweit s-au împăcat și sunt din nou frați”. Nu am găsit confirmarea în presă.',s:'YouTube: Clipul Zilei (28 sept. 2024)',u:'Neconfirmat'}
+];
+const WHO=[
+ {n:'Bogdan de la Ploiești',r:'artist, cel care a refuzat titlul',q:'Florin Salam este regele României, pe bune.',p:'Își păstrează respectul pentru Salam, dar spune că a fost umilit și le cere fanilor să nu răspundă cu ură: „iubire, nu război”.',s:'TikTok, citat de WOWbiz, 1 iul. 2024'},
+ {n:'Florin Salam',r:'în live cu Dan Bursuc',q:'Cu tine a fost o strategie, cum m-ai învățat tu, pentru marketing.',p:'Reîncadrează cearta cu Bogdan ca marketing, exact acuzația pe care o aruncă rivalilor în Episodul 1.',s:'WOWbiz, 5 iul. 2024'},
+ {n:'Dan Bursuc',r:'impresar',q:'',p:'E gazda live-ului în care Salam spune că totul a fost strategie. Câteva săptămâni mai târziu, presa scrie despre un incident separat între el și Leo de la Kuweit, cu poliția chemată la ușa lui Leo.',s:'WOWbiz, 5 iul. 2024; Cancan, 23 iul. 2024'},
+ {n:'Alberto Sicilianu',r:'TikToker',q:'Și-a dat seama că a greșit.',p:'Susține, fără dovezi, că Salam ar fi fost amenințat după cearta cu Bogdan și că și-ar fi cerut scuze pentru ce a spus despre familia lui.',s:'TikTok, citat de WOWbiz, 5 iul. 2024'},
+ {n:'Flavius „din America” și mediatorul din live',r:'spectatori și prieteni, în Episodul 1',q:'Copiii n-au nicio vină.',p:'Vocile din live care încearcă să oprească escaladarea: cearta ține „de 7–8 zile” și a mers prea departe când au intrat familiile.',s:'Episodul 1, 4:20 și 5:00'},
+ {n:'Canalele care repostează',r:'Clipul Zilei, Ciuvică TV și altele',q:'',p:'Fiecare live devine zeci de clipuri cu titluri ca „Info puternic” și „💣”. Așa a ajuns cearta la publicul larg, iar spectacolul, cum spunea Debord, a devenit mai important decât cearta.',s:'YouTube, iulie–septembrie 2024'}
+];
+const SRC=[
+ ['Pro TV: „Bogdan de la Ploiești a fost dat afară de la o nuntă de Florin Salam” (1 iul. 2024)','https://www.protv.ro/articol/101447-bogdan-de-la-ploiesti-a-fost-dat-afara-de-la-o-nunta-de-florin-salam-de-la-ce-a-pornit-totul-sa-zica-mersi-ca-nu-i-au-dat-aia-2-3-palme'],
+ ['WOWbiz: „Bogdan de la Ploiești reacționează după scandalul cu Florin Salam” (1 iul. 2024)','https://www.wowbiz.ro/bogdan-de-la-ploiesti-reactioneaza-dupa-scandalul-cu-florin-salam-ce-s-a-intamplat-de-fapt-la-nunta-de-la-regele-l-ar-fi-dat-afara-a-incercat-sa-ma-injoseasca-20415440'],
+ ['WOWbiz: „Florin Salam ar fi primit amenințări…” (5 iul. 2024)','https://www.wowbiz.ro/florin-salam-ar-fi-primit-amenintari-dupa-scandalul-cu-bogdan-de-la-ploiesti-mesajul-halucinant-transmis-de-celebrul-manelist-cu-tine-a-fost-o-strategie-cum-m-ai-invatat-tu-20416394'],
+ ['BZI: „Scandal monstru între maneliști”','https://www.bzi.ro/scandal-monstru-intre-manelisti-florin-salam-l-a-umilit-pe-bogdan-de-la-ploiesti-la-o-nunta-5016133'],
+ ['Fanatik: „Bogdan de la Ploiești, detalii despre scandalul cu Florin Salam”','https://www.fanatik.ro/bogdan-de-la-ploiesti-detalii-despre-scandalul-cu-florin-salam-l-am-tratat-ca-pe-un-rege-20741676'],
+ ['Cancan: incidentul Dan Bursuc și Leo de la Kuweit (23 iul. 2024)','https://www.cancan.ro/dan-bursuc-l-a-atacat-pe-leo-de-la-kuweit-iubita-lui-a-sunat-instant-la-112-lumea-lautarilor-zguduita-de-un-nou-scandal-21039243'],
+['YouTube, Silidor Salam: „Florin Salam îl dă afară pe Bogdan de la Ploiești de la nuntă” (1 iul. 2024)','https://www.youtube.com/watch?v=XeoEDzUsTa8'],
+ ['YouTube, Clipul Zilei: „Leo de la Kuweit și Ginel, info puternic pentru Florin Salam” (13 iul. 2024)','https://www.youtube.com/watch?v=_XjednXqL2o'],
+ ['YouTube, Ciuvică TV: „Florin Salam, info puternic pentru Leo de la Kuweit și Ginel” (12 iul. 2024)','https://www.youtube.com/watch?v=McOVJpkkBYk'],
+ ['YouTube, Silidor Salam: „Nu am trăit cu nevasta lui Londonezu…” (12 iul. 2024)','https://www.youtube.com/watch?v=8tOsfQ2c4jQ'],
+ ['YouTube, Clipul Zilei: „…s-au împăcat și sunt din nou frați” (28 sept. 2024)','https://www.youtube.com/watch?v=UFk6wJyWfCY'],
+ ['TikTok, @viralvibeszone21: clipul din Episodul 1','https://vm.tiktok.com/ZN8x7Ewvj/'],
+ ['Wikipedia: Florin Salam','https://en.wikipedia.org/wiki/Florin_Salam']
+];
+
+const LV={u:'ușor',m:'mediu',g:'greu'};
+const all=[...F,...L,...P],byId=Object.fromEntries(all.map(c=>[c.id,c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s).replace(/<[^>]+>/g,'');
+const fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const ms=t=>{const p=t.split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+const BAD=/(pul[aăe]?|futut|coaiele|\bcur\b|curul|sloboz|bulangi\w*|băga-mi-aș|mânca-v-aș)/gi;
+const mask=t=>t.replace(BAD,w=>w[0]+'*'.repeat(w.length-1));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(_){}}};
+/* linii */
+const vttLines=document.getElementById('vtt').textContent.trim().split('\n').map(l=>{const i=l.indexOf('|');return {t:ms(l.slice(0,i).split('.')[0]),x:l.slice(i+1)}});
+for(const ep of EPS){ep.L=ep.id==='ep1'?vttLines:ep.lines.trim().split('\n').map(l=>{const i=l.indexOf('|');return {t:ms(l.slice(0,i)),x:l.slice(i+1)}})}
+/* vocea naratorului */
+const SY=window.speechSynthesis;let voice=null,muted=false,speakId=0;
+function pickVoice(){if(!SY)return;const v=SY.getVoices();voice=v.find(x=>/^ro/i.test(x.lang)&&/natural|online|emil|andrei/i.test(x.name))||v.find(x=>/^ro/i.test(x.lang))||null;document.querySelectorAll('.vnote').forEach(n=>n.textContent=vnote())}
+if(SY){pickVoice();SY.addEventListener?.('voiceschanged',pickVoice)}
+function vnote(){return 'Vocea naratorului: Emil, voce neurală în limba română.';if(!SY)return 'Browserul nu are sinteză vocală: naratorul apare ca text.';return voice?'Vocea naratorului: '+voice.name+'.':'Pe acest dispozitiv nu e instalată o voce în limba română, așa că naratorul apare ca text. În Microsoft Edge sau pe un telefon cu limba română vei auzi și vocea.'}
+const AU=new Audio();AU.preload='auto';
+function stopSpeak(){speakId++;try{AU.pause()}catch(_){}try{SY&&SY.cancel()}catch(_){}document.querySelectorAll('.narr').forEach(n=>n.classList.remove('speaking'))}
+function speak(text,onend,key){
+  stopSpeak();const id=speakId,t=plain(text);
+  const done=()=>{if(id===speakId){document.querySelectorAll('.narr').forEach(n=>n.classList.remove('speaking'));onend&&onend()}};
+  if(key&&!muted){document.querySelectorAll('.narr').forEach(n=>n.classList.add('speaking'));AU.src='audio/'+key+'.mp3';AU.onended=done;AU.onerror=()=>{if(id===speakId)setTimeout(done,Math.max(3500,t.length*62))};const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{if(id===speakId)setTimeout(done,Math.max(3500,t.length*62))});return true}
+  if(!SY||!voice||muted){setTimeout(done,Math.max(3500,t.length*62));return false}
+  const parts=t.match(/[^.!?…]+[.!?…]*[”"]?\s*/g)||[t];let i=0;
+  document.querySelectorAll('.narr').forEach(n=>n.classList.add('speaking'));
+  const next=()=>{if(id!==speakId)return;if(i>=parts.length)return done();const u=new SpeechSynthesisUtterance(parts[i++].trim());u.voice=voice;u.lang=voice.lang;u.rate=.95;u.pitch=.92;u.onend=next;u.onerror=next;SY.speak(u)};
+  next();return true;
+}
+/* taburi */
+const epl=e=>e.n?'Episodul '+e.n:'Prolog';
+const VIEWS=[...EPS.map(e=>({id:e.id,label:epl(e),sub:e.short})),{id:'context',label:'Context',sub:'ce s-a întâmplat'},{id:'analiza',label:'Analiza',sub:'Freud, Lacan, filozofi'},{id:'referinte',label:'Referințe',sub:'cărți și surse'}];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=VIEWS.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}<small>${esc(v.sub)}</small></a>`).join('');
+/* conținut fix */
+const card=c=>`<article class="con" id="${c.id}"><h3>${esc(c.n)}</h3>${c.w?`<p class="w">${esc(c.w)}</p>`:''}<p class="s">${esc(c.s)}</p><q>${esc(c.q)}</q><p>${esc(c.p)}</p>${c.z?`<p class="z"><b>Ca în viața de zi cu zi:</b> ${esc(c.z)}</p>`:''}<p class="t">Episodul 1, la ${c.at}<button type="button" data-goto="${ms(c.at)}">▶ Vezi momentul</button></p></article>`;
+document.getElementById('fg').innerHTML=F.map(card).join('');
+document.getElementById('lg').innerHTML=L.map(card).join('');
+document.getElementById('pg').innerHTML=P.map(card).join('');
+document.getElementById('gl').innerHTML=GL.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+document.getElementById('rf').innerHTML=RF.map(([t,a,l,w])=>`<tr><td data-l="Carte">${esc(t)}</td><td data-l="Autor">${esc(a)}</td><td data-l="Nivel"><span class="lv ${l}">${LV[l]}</span></td><td data-l="De ce">${esc(w)}</td></tr>`).join('');
+document.getElementById('tl').innerHTML=TL.map(x=>`<li><time>${esc(x.d)}</time><h3>${esc(x.h)}${x.u?`<span class="tag">${esc(x.u)}</span>`:''}</h3><p>${esc(x.p)}</p><p class="src">Sursa: ${esc(x.s)}</p></li>`).join('');
+document.getElementById('who').innerHTML=WHO.map(x=>`<article><h3>${esc(x.n)}</h3><p class="src">${esc(x.r)}</p>${x.q?`<q>${esc(x.q)}</q>`:''}<p>${esc(x.p)}</p><p class="src">${esc(x.s)}</p></article>`).join('');
+document.getElementById('srcs').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('');
+/* trailer */
+const tr=document.getElementById('trailer'),tline=document.getElementById('tline'),tdots=document.getElementById('tdots'),tmute=document.getElementById('tmute');
+let trEp=null,trI=0,trTimer=0;
+function openTrailer(ep){trEp=ep;trI=0;tr.classList.add('on');document.getElementById('tkick').textContent=ep.kick;tdots.innerHTML=ep.trailer.map(()=>'<i></i>').join('')+'<i></i>';document.body.style.overflow='hidden';stepTrailer();document.getElementById('tgo').focus()}
+function stepTrailer(){
+  clearTimeout(trTimer);const ds=tdots.children;[...ds].forEach((d,i)=>d.classList.toggle('on',i===trI));
+  if(trI<trEp.trailer.length){const html=trEp.trailer[trI];tline.innerHTML=`<span>${html}</span>`;const go=()=>{trI++;trTimer=setTimeout(stepTrailer,500)};speak(html,go,trEp.id+'-t'+trI)}
+  else{tline.innerHTML=`<span class="ttitle">${esc(trEp.ttl)}</span>`;speak(trEp.title.replace(':','.'),null,trEp.id+'-t'+trEp.trailer.length)}
+}
+function closeTrailer(play){clearTimeout(trTimer);stopSpeak();tr.classList.remove('on');document.body.style.overflow='';if(trEp)store.set('seen-'+trEp.id,'1');if(play){const v=document.getElementById('vd');if(v){const p=v.play();p&&p.catch&&p.catch(()=>{})}}}
+document.getElementById('tskip').onclick=()=>closeTrailer(false);
+document.getElementById('tgo').onclick=()=>closeTrailer(true);
+tmute.onclick=()=>{muted=!muted;tmute.textContent=muted?'Cu voce':'Fără voce';if(muted)stopSpeak();else stepTrailer()};
+tr.addEventListener('keydown',e=>{if(e.key==='Escape')closeTrailer(false);if(e.key==='ArrowRight'&&trI<trEp.trailer.length){trI++;stepTrailer()}});
+/* episod */
+const vEp=document.getElementById('v-ep');let EP=null,cur={line:-1,beat:-1},narrated=new Set(),tour=null,lastT=0;
+function beatOf(ep,t){let b=-1;ep.beats.forEach((x,i)=>{if(t>=x.s)b=i});return b}
+function renderEp(ep){
+  EP=ep;narrated=new Set();cur={line:-1,beat:-1};stopTour();
+  const others=EPS.filter(e=>e!==ep);
+  const left=ep.kind==='video'
+    ?`<div class="vid"><video id="vd" src="${esc(ep.src)}" controls playsinline preload="metadata" aria-label="${esc(ep.title)}"></video></div>`
+    :`<div class="poster"><div class="big">${esc(ep.short)}</div><p>Clipul e pe YouTube. Ascultă episodul cu naratorul aici, scenă cu scenă, și deschide clipul de la minutul fiecărei scene.</p><button type="button" class="btn" id="tourBtn">▶ Ascultă episodul cu naratorul</button><a class="btn" href="${esc(ep.link)}">Deschide clipul pe YouTube</a></div>`;
+  vEp.innerHTML=`<div class="band ephead"><div class="wrap">
+    <h1>${esc(ep.title)}</h1><p class="meta">${esc(ep.meta)} · <a href="${esc(ep.link)}">${esc(ep.linkLabel)}</a></p>
+    <p class="syn">${esc(ep.syn)}</p>
+    <div class="acts"><button type="button" id="replay">Revezi introducerea</button></div>
+    <div class="stage">
+      <div class="left ${ep.kind}">${left}
+        <div class="narr" id="narr"><div class="lbl"><span id="nlbl">Naratorul</span><span>${ep.beats.length} scene</span></div><p class="txt" id="ntxt">${ep.kind==='video'?'Pornește clipul. La finalul fiecărei scene, naratorul oprește imaginea și o comentează.':'Apasă „Ascultă episodul cu naratorul” sau alege o scenă din dreapta.'}</p>
+        <div class="row"><button type="button" class="main" id="nplay">▶ Ascultă</button><button type="button" id="nstop">■ Oprește vocea</button></div><p class="vnote">${esc(vnote())}</p></div>
+      </div>
+      <div class="panel">
+        <div class="tools">
+          <input type="search" id="q" placeholder="Caută în text…" aria-label="Caută în transcriere">
+          ${ep.kind==='video'?`<label class="tg"><input type="checkbox" id="nm" checked> Naratorul oprește clipul</label><label class="tg"><input type="checkbox" id="fol" checked> Urmărește clipul</label>`:''}
+          <label class="tg"><input type="checkbox" id="cz"> Ascunde vulgaritățile</label>
+          <button id="cp" type="button">Copiază textul</button><span class="count" id="ct" aria-live="polite"></span>
+        </div>
+        <div id="scenes"></div>
+      </div>
+    </div>
+    <p class="warn">Transcriere automată${ep.id==='ep1'?', revizuită ușor':''}; vorbitorii nu sunt marcați în sursă. Acuzațiile din live (droguri, proxenetism, infidelitate, paternitate) sunt afirmații nedovedite, nu fapte. Limbaj vulgar.${ep.note?' '+esc(ep.note):''}</p>
+  </div></div>
+  <div class="band"><div class="wrap"><h2>Celelalte episoade</h2><div class="next">${others.map(e=>`<a href="#${e.id}"><b>${epl(e)}: ${esc(e.short)}</b><span>${esc(e.syn)}</span></a>`).join('')}<div class="soon next" style="display:block;border:1px dashed var(--line);border-radius:12px;padding:16px"><b style="font-family:Fraunces,Georgia,serif;font-size:19px">Episodul ${Math.max(...EPS.map(e=>e.n))+1}</b><br><span>În curând: următorul clip adăugat în serie.</span></div></div></div></div>`;
+  renderScenes();
+  const $=id=>document.getElementById(id);
+  $('q').oninput=renderScenes;$('cz').onchange=renderScenes;
+  $('replay').onclick=()=>openTrailer(ep);
+  $('nplay').onclick=()=>{const b=Math.max(0,cur.beat);narrate(b,null)};
+  $('nstop').onclick=()=>{stopSpeak();stopTour()};
+  $('cp').onclick=async e=>{const b=e.currentTarget,cz=$('cz').checked,t=ep.beats.map((x,i)=>`[${fmt(x.s)}] ${x.t}\nNarator: ${x.n}\n`+linesOf(i).map(l=>fmt(l.t)+'  '+(cz?mask(l.x):l.x)).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);b.textContent='Copiat ✓'}catch(_){b.textContent='Copierea a fost blocată'}setTimeout(()=>b.textContent='Copiază textul',2000)};
+  const vd=$('vd');
+  if(vd){vd.addEventListener('timeupdate',onTime);vd.addEventListener('seeking',()=>{lastT=vd.currentTime});vd.addEventListener('ended',()=>{const i=ep.beats.length-1;if($('nm').checked&&!narrated.has(i)){narrated.add(i);narrate(i,null)}});vd.addEventListener('play',()=>{if(!AU.paused||(SY&&SY.speaking)){stopSpeak()}})}
+  if($('tourBtn'))$('tourBtn').onclick=()=>tour?stopTour():startTour(0);
+}
+function linesOf(i){const b=EP.beats[i];return EP.L.filter(l=>l.t>=b.s&&l.t<b.e)}
+function renderScenes(){
+  const q=document.getElementById('q').value.trim().toLowerCase(),cz=document.getElementById('cz').checked;let n=0;
+  const re=q?new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'):null;
+  document.getElementById('scenes').innerHTML=EP.beats.map((b,i)=>{
+    const ls=linesOf(i).map(l=>{const tx=cz?mask(l.x):l.x;if(q&&!tx.toLowerCase().includes(q))return '';n++;let h=esc(tx);if(re)h=h.replace(re,m=>`<mark>${m}</mark>`);return `<li data-t="${l.t}"><time tabindex="0" data-seek="${l.t}">${fmt(l.t)}</time><div>${h}</div></li>`}).join('');
+    if(q&&!ls&&!b.n.toLowerCase().includes(q))return '';
+    const go=EP.kind==='video'?`<button type="button" data-seek="${b.s}">Sari la scenă</button>`:`<a class="btn" href="https://www.youtube.com/watch?v=${EP.yt}&t=${b.s}s">Vezi pe YouTube de la ${fmt(b.s)}</a>`;
+    return `<section class="scene" id="sc-${i}" data-b="${i}"><div class="sh"><div class="st"><b>${i+1}. ${esc(b.t)}</b><span>${fmt(b.s)}–${fmt(Math.min(b.e,EP.L.at(-1).t+5))}</span></div><p class="nt">${esc(b.n)}</p><div class="row"><button type="button" data-narr="${i}">▶ Ascultă naratorul</button>${go}${b.c.map(c=>`<a class="chip ${c[0]}" href="#${c}">${esc(byId[c].n)}</a>`).join('')}</div></div><ol class="cues">${ls}</ol></section>`;
+  }).join('');
+  document.getElementById('ct').textContent=n+' din '+EP.L.length+' replici';cur={line:-1,beat:-1};
+}
+function showNarr(i){const b=EP.beats[i];document.getElementById('nlbl').textContent=`Scena ${i+1} · ${b.t}`;document.getElementById('ntxt').textContent=b.n;document.querySelectorAll('.scene.cur').forEach(s=>s.classList.remove('cur'));document.getElementById('sc-'+i)?.classList.add('cur')}
+function narrate(i,after){showNarr(i);speak(EP.beats[i].n,after,EP.id+'-b'+i)}
+function onTime(){
+  const vd=document.getElementById('vd'),t=vd.currentTime;
+  const b=beatOf(EP,t);
+  if(b!==cur.beat){const prev=cur.beat;cur.beat=b;
+    if(document.getElementById('nm').checked&&!vd.paused&&prev>=0&&b===prev+1&&t-lastT<2&&!narrated.has(prev)){narrated.add(prev);vd.pause();narrate(prev,()=>{showNarr(b);const p=vd.play();p&&p.catch&&p.catch(()=>{})});}
+    else if(b>=0)showNarr(b);
+  }
+  lastT=t;
+  let li=-1;EP.L.forEach((l,k)=>{if(l.t<=t+.05)li=k});
+  if(li!==cur.line){cur.line=li;document.querySelector('.cues li.now')?.classList.remove('now');const el=document.querySelector(`.cues li[data-t="${EP.L[li]?.t}"]`);if(el){el.classList.add('now');if(document.getElementById('fol')?.checked&&!vd.paused){const lp=document.querySelector('.left.video');const off=matchMedia('(max-width:820px)').matches?lp.getBoundingClientRect().bottom:0;const free=innerHeight-off;const y=el.getBoundingClientRect().top-off-free/2+el.offsetHeight/2;if(Math.abs(y)>8)scrollBy({top:y,behavior:RM?'auto':'smooth'})}}}
+}
+function startTour(i){tour={i};const b=document.getElementById('tourBtn');if(b)b.textContent='■ Oprește naratorul';step()
+  function step(){if(!tour)return;if(tour.i>=EP.beats.length)return stopTour();const k=tour.i;document.getElementById('sc-'+k)?.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});narrate(k,()=>{if(tour){tour.i++;setTimeout(step,700)}})}}
+function stopTour(){if(!tour)return;tour=null;stopSpeak();const b=document.getElementById('tourBtn');if(b)b.textContent='▶ Ascultă episodul cu naratorul'}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-seek]');if(s&&EP){const vd=document.getElementById('vd');if(vd){stopSpeak();lastT=+s.dataset.seek;vd.currentTime=+s.dataset.seek;const p=vd.play();p&&p.catch&&p.catch(()=>{})}}
+  const n=e.target.closest('[data-narr]');if(n){stopTour();const vd=document.getElementById('vd');if(vd&&!vd.paused)vd.pause();narrate(+n.dataset.narr,null)}
+  const g=e.target.closest('[data-goto]');if(g){pendingSeek=+g.dataset.goto;location.hash='ep1'}
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('time[data-seek]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
+let pendingSeek=null;
+/* rutare */
+const SUB={freud:1,lacan:1,filozofi:1,dictionar:1};
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1))||EPS[0].id;
+  const ep=EPS.find(e=>e.id===h);
+  let view=ep?'ep':(['context','analiza','referinte'].includes(h)?h:(byId[h]||SUB[h]?'analiza':'ep'));
+  const tabId=ep?ep.id:(view==='ep'?EPS[0].id:view);
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+  tabs.querySelectorAll('a').forEach(a=>{if(a.dataset.v===tabId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const ca=tabs.querySelector('[aria-current]');if(ca)tabs.scrollTo({left:ca.offsetLeft-tabs.clientWidth/2+ca.offsetWidth/2});
+  if(view==='ep'){const e=ep||EPS[0];stopSpeak();if(EP!==e)renderEp(e);if(pendingSeek!=null){const vd=document.getElementById('vd'),t=pendingSeek;pendingSeek=null;scrollTo(0,0);if(vd){lastT=t;vd.currentTime=t;const p=vd.play();p&&p.catch&&p.catch(()=>{})}}
+    else{scrollTo(0,0);if(!store.get('seen-'+e.id))openTrailer(e)}}
+  else{stopSpeak();stopTour();if(view==='analiza')requestAnimationFrame(draw);const el=(byId[h]||SUB[h])&&document.getElementById(h);if(el){requestAnimationFrame(()=>{el.scrollIntoView({block:'start'});if(byId[h]){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2500)}})}else scrollTo(0,0)}
+}
+/* Schema L */
+const s=document.getElementById('sv');
+const N=[{k:'S',t:'Subiectul',d:'Salam, cel care vorbește',dd:'Salam'},{k:'a′',t:'Rivalul în oglindă',d:'Leo · Ginel · Bogdan',dd:'Leo · Ginel'},{k:'a',t:'Eul',d:'„șeful” · „eu sunt valoare”',dd:'„eu sunt valoare”'},{k:'A',t:'Marele Altul',d:'publicul live · „lumea” · „Regele”',dd:'publicul · „Regele”'}];
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const sm=W<520,mx=sm?70:Math.max(150,W*.2),my=sm?100:104;
+  const P4=[[mx,my],[W-mx,my],[mx,H-my],[W-mx,H-my]],r=sm?24:30,cx=W/2,cy=H/2;
+  const lbl=i=>{const [x,y]=P4[i],n=N[i],ty=i<2?y-r-(sm?30:34):y+r+(sm?24:26);return `<text x="${x}" y="${ty}" text-anchor="middle" fill="#fff" font-weight="700" font-size="${sm?14:16}">${n.t}</text><text x="${x}" y="${ty+(sm?17:20)}" text-anchor="middle" fill="#f0d9d3" font-size="14">${sm?n.dd:n.d}</text>`};
+  const node=i=>{const [x,y]=P4[i],c=i===3?'#ffd78a':i===0?'#ffffff':'#f3b3bf';return `<circle cx="${x}" cy="${y+4}" r="${r}" fill="rgba(0,0,0,.25)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.35}" fill="rgba(255,255,255,.35)"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="${sm?20:24}" font-weight="700" fill="#4c0d18">${N[i].k}</text>`};
+  const [S,a2,a,Ao]=P4;
+  s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd78a"/></marker></defs>
+  <line x1="${S[0]}" y1="${S[1]}" x2="${a2[0]}" y2="${a2[1]}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <line x1="${a[0]}" y1="${a[1]}" x2="${Ao[0]}" y2="${Ao[1]}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <line x1="${a2[0]}" y1="${a2[1]}" x2="${a[0]}" y2="${a[1]}" stroke="#f3b3bf" stroke-width="${sm?6:9}" stroke-linecap="round"/>
+  <line x1="${Ao[0]}" y1="${Ao[1]}" x2="${cx+(Ao[0]-cx)*.12}" y2="${cy+(Ao[1]-cy)*.12}" stroke="#ffd78a" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="${cx+(S[0]-cx)*.12}" y1="${cy+(S[1]-cy)*.12}" x2="${S[0]+(Ao[0]-S[0])*.06}" y2="${S[1]+(Ao[1]-S[1])*.06}" stroke="#ffd78a" stroke-width="3" stroke-dasharray="2 8" opacity=".55" marker-end="url(#ar)"/>
+  <circle class="tok" r="6" fill="#ffd78a"><animateMotion dur="3.2s" repeatCount="indefinite" path="M${Ao[0]} ${Ao[1]}L${cx} ${cy}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></circle>
+  ${sm?'':`<text x="${cx}" y="${my+34}" text-anchor="middle" fill="#f3b3bf" font-size="14" font-weight="600">roz: axa imaginară, insultă ↔ insultă</text><text x="${cx}" y="${H-my-22}" text-anchor="middle" fill="#ffd78a" font-size="14" font-weight="600">auriu: mesajul Altului, blocat la mijloc</text>`}
+  ${[0,1,2,3].map(node).join('')}${[0,1,2,3].map(lbl).join('')}`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+const setTop=()=>document.documentElement.style.setProperty('--topH',document.querySelector('.top').offsetHeight+'px');setTop();addEventListener('resize',setTop);
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
